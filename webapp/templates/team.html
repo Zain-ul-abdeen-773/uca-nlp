@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Team{% endblock %}
+{% block main %}
+<h1>Team and individual contributions</h1>
+<p class="lede">{{ team.course }}, {{ team.institute }}. Each member owned one part of the system end to end.</p>
+
+<div class="team">
+  {% for p in team.members %}
+  <section class="member" aria-labelledby="m{{ loop.index }}">
+    <div class="who">
+      <span class="avatar" aria-hidden="true">{{ p.initials }}</span>
+      <div><h2 id="m{{ loop.index }}">{{ p.name }}</h2><p class="num">Registration {{ p.reg }}</p></div>
+    </div>
+    <p class="role">{{ p.role }}</p>
+    <ul>{% for a in p.areas %}<li>{{ a }}</li>{% endfor %}</ul>
+    <h3>Main files <span style="font-weight:400">(in <code>src/survnlp/</code> unless marked)</span></h3>
+    <ul class="files">{% for f in p.files %}<li><code>{{ f }}</code></li>{% endfor %}</ul>
+    <p class="sect"><span class="muted">Report:</span> {{ p.report }}</p>
+  </section>
+  {% endfor %}
+</div>
+
+<div class="shared">
+  <div class="panel">
+    <h2>Shared by all three</h2>
+    <ul>{% for s in team.shared %}<li>{{ s }}</li>{% endfor %}</ul>
+  </div>
+  <div class="panel">
+    <h2>What we reused</h2>
+    <p style="margin:0">{{ team.tools }} Everything else in the repository, including the SwinBERT re-implementation, the retrieval methods and this application, was written by the team.</p>
+  </div>
+</div>
+{% endblock %}

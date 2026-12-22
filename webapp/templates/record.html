@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ r.evidence_id }}{% endblock %}
+{% block main %}
+<p class="crumb"><a href="{{ back or '/' }}">Back to results</a></p>
+<section class="record">
+  <h1>{{ r.evidence_id }}</h1>
+  <dl class="facts">
+    <div><dt>Camera</dt><dd>{{ r.camera_id }}</dd></div>
+    <div><dt>Recorded</dt><dd class="num">{{ r.recorded_at|when }}</dd></div>
+    <div><dt>Anomaly score</dt><dd class="num">{{ '%.3f'|format(r.anomaly_score) }} <span class="muted">(not a probability)</span></dd></div>
+    <div><dt>Window</dt><dd class="num">{{ '%.1f'|format(r.window_s[0]) }}–{{ '%.1f'|format(r.window_s[1]) }} s</dd></div>
+    <div><dt>Localization</dt><dd>{{ r.localization }}</dd></div>
+  </dl>
+  <p class="banner info">Unusual activity was flagged for human review. This record holds stored captions and metadata only; it makes no statement about intent, offence or identity.</p>
+
+  {% if has_frames(r) %}
+  <h2>Event frames</h2>
+  <div class="player" data-src="/frames/{{ r.evidence_id }}.jpg">
+    <div class="screen" style="background-image: url('/frames/{{ r.evidence_id }}.jpg')" role="img" aria-label="Frame from the event window"></div>
+    <div class="controls">
+      <button type="button" class="play" aria-pressed="false">Play</button>
+      <input type="range" class="scrub" min="0" max="31" value="0" aria-label="Frame">
+      <span class="fno num">Frame 1 of 32</span>
+    </div>
+    <p class="muted">32 frames sampled evenly across the {{ '%.1f'|format(r.window_s[1] - r.window_s[0]) }} s window, as the captioning model saw them.</p>
+    <details class="grid-all"><summary>Show all 32 frames</summary><img src="/frames/{{ r.evidence_id }}.jpg" alt="All 32 frames of the event window" loading="lazy"></details>
+  </div>
+  <script>
+  (function () {
+    const p = document.querySelector('.player'); if (!p) return;
+    const scr = p.querySelector('.screen'), btn = p.querySelector('.play'), sl = p.querySelector('.scrub'), lab = p.querySelector('.fno');
+    const COLS = 8, ROWS = 4, N = 32; let k = 0, timer = null;
+    function show(i) { k = (i + N) % N; const c = k % COLS, r = Math.floor(k / COLS);
+      scr.style.backgroundPosition = (100 * c / (COLS - 1)) + '% ' + (100 * r / (ROWS - 1)) + '%';
+      sl.value = k; lab.textContent = 'Frame ' + (k + 1) + ' of ' + N; }
+    function stop() { clearInterval(timer); timer = null; btn.textContent = 'Play'; btn.setAttribute('aria-pressed', 'false'); }
+    btn.addEventListener('click', () => { if (timer) { stop(); return; }
+      btn.textContent = 'Pause'; btn.setAttribute('aria-pressed', 'true'); timer = setInterval(() => show(k + 1), 110); });
+    sl.addEventListener('input', () => { stop(); show(+sl.value); });
+    show(0);
+  })();
+  </script>
+  {% elif frames_on %}
+  <p class="muted">No frames were found for this event in the frame folder.</p>
+  {% endif %}
+
+  <h2>Where this window sits in the recording</h2>
+  <div class="timeline" role="img" aria-label="Event windows across the {{ r.video_duration_s }} second recording; this record highlighted">
+    {% for s in r.source_timeline %}
+    <a class="tseg {% if s.is_this %}this{% endif %}" href="/records/{{ s.evidence_id }}" title="{{ s.evidence_id }}: {{ '%.1f'|format(s.window_s[0]) }}–{{ '%.1f'|format(s.window_s[1]) }} s"
+       style="left: {{ (100 * s.window_s[0] / r.video_duration_s)|round(2) }}%; width: {{ [100 * (s.window_s[1] - s.window_s[0]) / r.video_duration_s, 0.6]|max|round(2) }}%; top: {{ (loop.index0 % 4) * 9 }}px"></a>
+    {% endfor %}
+  </div>
+  <p class="strip-label num">0 s to {{ '%.0f'|format(r.video_duration_s) }} s. {{ r.source_timeline|length }} annotated window{{ '' if r.source_timeline|length == 1 else 's' }} in this recording; select one to open it.</p>
+
+  <div class="two">
+    <section>
+      <h2>Stored captions from the captioning model</h2>
+      <p class="muted">One per 16-frame snippet inside the window, repeats removed, in time order. The first is the majority caption used in result lists.</p>
+      <ol class="caps">
+        <li class="major">{{ r.caption_generated }}</li>
+        {% for c in r.captions_generated_window if c != r.caption_generated %}<li>{{ c }}</li>{% endfor %}
+      </ol>
+    </section>
+    {% if r.caption_ours %}
+    <section>
+      <h2>Caption from our trained SwinBERT</h2>
+      <p class="muted">Our model, trained on UCA on an RTX 4070 Super (report Section 5.4). Greedy decoding without repeated trigrams; the beam-3 caption is below it.</p>
+      <ol class="caps">
+        <li class="major">{{ r.caption_ours }}</li>
+        {% if r.caption_ours_beam and r.caption_ours_beam != r.caption_ours %}<li>{{ r.caption_ours_beam }}</li>{% endif %}
+      </ol>
+    </section>
+    {% endif %}
+    <section>
+      <h2>Human reference sentence</h2>
+      <p class="muted">Written by a UCA annotator from the footage. Used for research comparison; a deployed system would not have it.</p>
+      <blockquote>{{ r.caption_reference }}</blockquote>
+      <details class="prov">
+        <summary>Dataset provenance (research only)</summary>
+        <dl>
+          <div><dt>Dataset</dt><dd>{{ r.provenance.dataset }}</dd></div>
+          <div><dt>UCA event</dt><dd>{{ r.provenance.event_id }}</dd></div>
+          <div><dt>Source video</dt><dd>{{ r.provenance.source_video }}</dd></div>
+        </dl>
+        <p class="muted">{{ r.provenance.note }}</p>
+      </details>
+    </section>
+  </div>
+</section>
+{% endblock %}

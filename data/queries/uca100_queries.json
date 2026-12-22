@@ -1,0 +1,367 @@
+{
+ "collection": "UCA-100 (test split, seed 2024)",
+ "status": "PROVISIONAL - written by Claude from reference sentences, not from footage; team to review/rewrite from the videos",
+ "guidelines": "docs/QUERY_GUIDELINES.md",
+ "queries": [
+  {
+   "qid": "V01",
+   "split": "val",
+   "query": "puppies rolling around in the street, one dog stays in the road",
+   "target": "Abuse038_x264__01"
+  },
+  {
+   "qid": "V02",
+   "split": "val",
+   "query": "officer puts handcuffed suspect into the back of the patrol car",
+   "target": "Arrest049_x264__11"
+  },
+  {
+   "qid": "V03",
+   "split": "val",
+   "query": "staff member sprays an extinguisher to put out flames",
+   "target": "Arson026_x264__05"
+  },
+  {
+   "qid": "V04",
+   "split": "val",
+   "query": "man keeps hitting and kicking someone lying on the ground",
+   "target": "Assault027_x264__03"
+  },
+  {
+   "qid": "V05",
+   "split": "val",
+   "query": "man runs out carrying a big bag of stuff with cables dragging behind",
+   "target": "Burglary076_x264__10"
+  },
+  {
+   "qid": "V06",
+   "split": "val",
+   "query": "blast at a far building, flash of fire then white smoke",
+   "target": "Explosion016_x264__00"
+  },
+  {
+   "qid": "V07",
+   "split": "val",
+   "query": "guard holsters his gun at his belt",
+   "target": "Fighting042_x264__07"
+  },
+  {
+   "qid": "V08",
+   "split": "val",
+   "query": "night road with a yellow warning sign and a few cars",
+   "target": "Normal_Videos537_x264__09"
+  },
+  {
+   "qid": "V09",
+   "split": "val",
+   "query": "cashier gives change to a man in a checked shirt",
+   "target": "Normal_Videos566_x264__31"
+  },
+  {
+   "qid": "V10",
+   "split": "val",
+   "query": "someone crawls out of a car lying upside down",
+   "target": "RoadAccidents120_x264__02"
+  },
+  {
+   "qid": "V11",
+   "split": "val",
+   "query": "white car knocks over a motorbike at a turn",
+   "target": "RoadAccidents140_x264__01"
+  },
+  {
+   "qid": "V12",
+   "split": "val",
+   "query": "motorbike rider snatches a woman's belongings and drags her to the ground",
+   "target": "Shooting033_x264__03"
+  },
+  {
+   "qid": "V13",
+   "split": "val",
+   "query": "woman in a black headscarf takes a box off the wall onto the table",
+   "target": "Shoplifting041_x264__06"
+  },
+  {
+   "qid": "V14",
+   "split": "val",
+   "query": "guy in a red helmet tampering with a motorbike that has its lights on",
+   "target": "Stealing087_x264__16"
+  },
+  {
+   "qid": "V15",
+   "split": "val",
+   "query": "curly haired man throwing items around a messy shop",
+   "target": "Vandalism031_x264__00"
+  },
+  {
+   "qid": "V16",
+   "split": "val",
+   "query": "woman stroking a kid's back and hair",
+   "target": "Abuse042_x264__39"
+  },
+  {
+   "qid": "V17",
+   "split": "val",
+   "query": "black car pulls up by a yellow pillar near the petrol station fuel tank",
+   "target": "Explosion029_x264__00"
+  },
+  {
+   "qid": "V18",
+   "split": "val",
+   "query": "two yellow lorries cross the car park",
+   "target": "Normal_Videos563_x264__25"
+  },
+  {
+   "qid": "V19",
+   "split": "val",
+   "query": "barriers lift and two cars exit",
+   "target": "Normal_Videos637_x264__05"
+  },
+  {
+   "qid": "V20",
+   "split": "val",
+   "query": "lady in a long skirt pulls out a garment and goes to the stool",
+   "target": "Shoplifting036_x264__11"
+  },
+  {
+   "qid": "T01",
+   "split": "test",
+   "query": "woman on the couch is struck on the head by another woman",
+   "target": "Abuse040_x264__02"
+  },
+  {
+   "qid": "T02",
+   "split": "test",
+   "query": "officers restrain a man in grey and cuff him",
+   "target": "Arrest051_x264__11"
+  },
+  {
+   "qid": "T03",
+   "split": "test",
+   "query": "driver gets out of a black car and sets the door alight",
+   "target": "Arson028_x264__03"
+  },
+  {
+   "qid": "T04",
+   "split": "test",
+   "query": "house burning while people walk around outside",
+   "target": "Arson034_x264__05"
+  },
+  {
+   "qid": "T05",
+   "split": "test",
+   "query": "nothing visible but grey smoke",
+   "target": "Arson024_x264__02"
+  },
+  {
+   "qid": "T06",
+   "split": "test",
+   "query": "two men in white jackets come out of a white car and attack a man",
+   "target": "Assault028_x264__01"
+  },
+  {
+   "qid": "T07",
+   "split": "test",
+   "query": "two men walk into a lift",
+   "target": "Assault030_x264__00"
+  },
+  {
+   "qid": "T08",
+   "split": "test",
+   "query": "man crouching behind a car boot to hide",
+   "target": "Burglary079_x264__05"
+  },
+  {
+   "qid": "T09",
+   "split": "test",
+   "query": "everybody runs out of the shop",
+   "target": "Burglary077_x264__09"
+  },
+  {
+   "qid": "T10",
+   "split": "test",
+   "query": "thick smoke from the street and two men in white hurry away",
+   "target": "Explosion012_x264__01"
+  },
+  {
+   "qid": "T11",
+   "split": "test",
+   "query": "huge cloud of thick smoke drifting away after a far-off explosion",
+   "target": "Explosion025_x264__00"
+  },
+  {
+   "qid": "T12",
+   "split": "test",
+   "query": "man crouching behind a door in a room full of machinery",
+   "target": "Explosion022_x264__00"
+  },
+  {
+   "qid": "T13",
+   "split": "test",
+   "query": "people come out of the house and smash a brown car",
+   "target": "Fighting043_x264__06"
+  },
+  {
+   "qid": "T14",
+   "split": "test",
+   "query": "person helped to their feet and then knocked down again",
+   "target": "Fighting044_x264__12"
+  },
+  {
+   "qid": "T15",
+   "split": "test",
+   "query": "man and woman both in black walk out of the supermarket",
+   "target": "Normal_Videos547_x264__172"
+  },
+  {
+   "qid": "T16",
+   "split": "test",
+   "query": "left turn lane gets the green while other traffic waits",
+   "target": "Normal_Videos548_x264__41"
+  },
+  {
+   "qid": "T17",
+   "split": "test",
+   "query": "man in a yellow hat opens a door to inspect the vehicle",
+   "target": "Normal_Videos552_x264__07"
+  },
+  {
+   "qid": "T18",
+   "split": "test",
+   "query": "man in pink rides a motorbike out the bottom of the frame",
+   "target": "Normal_Videos560_x264__05"
+  },
+  {
+   "qid": "T19",
+   "split": "test",
+   "query": "man in white loading goods onto the white lorry",
+   "target": "Normal_Videos565_x264__37"
+  },
+  {
+   "qid": "T20",
+   "split": "test",
+   "query": "woman in a pink dress and a kid put cash in the blue vending machine",
+   "target": "Normal_Videos571_x264__02"
+  },
+  {
+   "qid": "T21",
+   "split": "test",
+   "query": "white building with an AC unit below the window",
+   "target": "Normal_Videos577_x264__03"
+  },
+  {
+   "qid": "T22",
+   "split": "test",
+   "query": "man in purple leans on the railing chatting",
+   "target": "Normal_Videos599_x264__02"
+  },
+  {
+   "qid": "T23",
+   "split": "test",
+   "query": "cashier serving shoppers at a supermarket checkout",
+   "target": "Normal_Videos620_x264__00"
+  },
+  {
+   "qid": "T24",
+   "split": "test",
+   "query": "big black pickup and a silver car drive past",
+   "target": "Normal_Videos623_x264__07"
+  },
+  {
+   "qid": "T25",
+   "split": "test",
+   "query": "dark red car and blue car heading to the left road",
+   "target": "Normal_Videos633_x264__115"
+  },
+  {
+   "qid": "T26",
+   "split": "test",
+   "query": "green car drives over the central reservation",
+   "target": "RoadAccidents112_x264__00"
+  },
+  {
+   "qid": "T27",
+   "split": "test",
+   "query": "little girl runs into the junction and gets hit by a yellow car",
+   "target": "RoadAccidents139_x264__04"
+  },
+  {
+   "qid": "T28",
+   "split": "test",
+   "query": "motorbike crashes into a lorry while turning",
+   "target": "RoadAccidents141_x264__01"
+  },
+  {
+   "qid": "T29",
+   "split": "test",
+   "query": "two women at the till waiting for their change",
+   "target": "Robbery086_x264__00"
+  },
+  {
+   "qid": "T30",
+   "split": "test",
+   "query": "kid using a tablet by a chair as a man comes in",
+   "target": "Robbery093_x264__00"
+  },
+  {
+   "qid": "T31",
+   "split": "test",
+   "query": "man in purple alone at a desk in front of a computer",
+   "target": "Robbery100_x264__00"
+  },
+  {
+   "qid": "T32",
+   "split": "test",
+   "query": "woman leaves a black car in the yard and a biker in black rushes in",
+   "target": "Robbery102_x264__02"
+  },
+  {
+   "qid": "T33",
+   "split": "test",
+   "query": "red SUV stops at the pedestrian crossing",
+   "target": "Shooting034_x264__01"
+  },
+  {
+   "qid": "T34",
+   "split": "test",
+   "query": "man wearing a turban picking things up off the floor",
+   "target": "Shooting036_x264__09"
+  },
+  {
+   "qid": "T35",
+   "split": "test",
+   "query": "man in grey shoves a man in black backwards",
+   "target": "Shooting039_x264__02"
+  },
+  {
+   "qid": "T36",
+   "split": "test",
+   "query": "man checking his phone while browsing the desserts",
+   "target": "Shoplifting038_x264__01"
+  },
+  {
+   "qid": "T37",
+   "split": "test",
+   "query": "woman in sunglasses points at an item on the wall and a man gets it down for her",
+   "target": "Shoplifting042_x264__09"
+  },
+  {
+   "qid": "T38",
+   "split": "test",
+   "query": "woman in a blue top pushes the shelf and walks off with her friend",
+   "target": "Shoplifting040_x264__28"
+  },
+  {
+   "qid": "T39",
+   "split": "test",
+   "query": "man in grey running at the wall",
+   "target": "Vandalism033_x264__03"
+  },
+  {
+   "qid": "T40",
+   "split": "test",
+   "query": "man in black and a man in a striped shirt with a hat leave through the door",
+   "target": "Vandalism036_x264__06"
+  }
+ ]
+}

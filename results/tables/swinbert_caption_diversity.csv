@@ -1,0 +1,6 @@
+Captions,Different captions,Vocabulary,Mean words,Repeat a trigram (%)
+Human references,4206,2394,18.89,24.7
+Released SwinBERT (majority caption),1701,248,12.7,26.0
+"Ours, greedy",298,124,15.37,41.9
+"Ours, greedy, no repeated trigrams",322,155,15.32,0.0
+"Ours, beam 3, no repeated trigrams",264,162,16.62,0.0

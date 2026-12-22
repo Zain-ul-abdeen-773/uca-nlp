@@ -1,0 +1,109 @@
+{
+ "args": {
+  "video_root": "",
+  "frames_dir": "D:\\uca_frames",
+  "out": "runs\\swinbert_frozenB",
+  "epochs": 6,
+  "batch_size": 8,
+  "grad_accum": 1,
+  "lr": 0.0003,
+  "backbone_lr_mult": 0.05,
+  "weight_decay": 0.05,
+  "warmup_frac": 0.1,
+  "backbone": "swin3d_b",
+  "num_frames": 32,
+  "img_size": 224,
+  "max_text_len": 50,
+  "sparse_lambda": 0.5,
+  "no_sparse_mask": false,
+  "freeze_video": true,
+  "video_token_pool": 2,
+  "train_fraction": 1.0,
+  "max_eval": 600,
+  "num_workers": 4,
+  "fp16": true,
+  "seed": 42,
+  "eval_only": "",
+  "smoke_test": false
+ },
+ "log": [
+  {
+   "epoch": 0,
+   "val": {
+    "BLEU-1": 10.93,
+    "BLEU-2": 4.28,
+    "BLEU-3": 1.77,
+    "BLEU-4": 0.72,
+    "METEOR": 6.74,
+    "ROUGE-L": 14.65,
+    "CIDEr": 2.52
+   },
+   "minutes": 22.5
+  },
+  {
+   "epoch": 1,
+   "val": {
+    "BLEU-1": 21.02,
+    "BLEU-2": 9.41,
+    "BLEU-3": 4.03,
+    "BLEU-4": 1.73,
+    "METEOR": 9.25,
+    "ROUGE-L": 22.48,
+    "CIDEr": 5.73
+   },
+   "minutes": 22.2
+  },
+  {
+   "epoch": 2,
+   "val": {
+    "BLEU-1": 16.85,
+    "BLEU-2": 7.59,
+    "BLEU-3": 3.28,
+    "BLEU-4": 1.44,
+    "METEOR": 8.75,
+    "ROUGE-L": 20.94,
+    "CIDEr": 2.69
+   },
+   "minutes": 22.4
+  },
+  {
+   "epoch": 3,
+   "val": {
+    "BLEU-1": 28.1,
+    "BLEU-2": 13.76,
+    "BLEU-3": 6.69,
+    "BLEU-4": 3.32,
+    "METEOR": 9.63,
+    "ROUGE-L": 24.65,
+    "CIDEr": 12.41
+   },
+   "minutes": 22.1
+  },
+  {
+   "epoch": 4,
+   "val": {
+    "BLEU-1": 27.87,
+    "BLEU-2": 13.62,
+    "BLEU-3": 6.5,
+    "BLEU-4": 3.2,
+    "METEOR": 9.27,
+    "ROUGE-L": 24.84,
+    "CIDEr": 11.32
+   },
+   "minutes": 22.4
+  },
+  {
+   "epoch": 5,
+   "val": {
+    "BLEU-1": 27.3,
+    "BLEU-2": 13.42,
+    "BLEU-3": 6.19,
+    "BLEU-4": 2.86,
+    "METEOR": 9.42,
+    "ROUGE-L": 24.42,
+    "CIDEr": 11.98
+   },
+   "minutes": 22.3
+  }
+ ]
+}

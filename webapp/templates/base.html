@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Evidence search{% endblock %} – RTSAD Evidence Workbench</title>
+<link rel="preload" href="{{ url_for('static', filename='fonts/source-serif-4-latin-600-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312305A'/%3E%3Crect x='6' y='8' width='20' height='13' rx='2' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M9 25h14' stroke='%23B38A2E' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+<aside class="side">
+<div class="side-top">
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#fff" fill-opacity=".1"/><rect x="6.5" y="8" width="21" height="14" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17" cy="15" r="3.2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9.5 26.5h15" stroke="#B38A2E" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span><b>RTSAD</b><small>Evidence workbench</small></span>
+  </a>
+  {% set p = request.path %}
+  <nav aria-label="Main">
+    <span class="group">Investigate</span>
+    <a href="/" {% if p == '/' or p.startswith('/records') %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5" stroke-linecap="round"/></svg>Search evidence</a>
+    <a href="/upload" {% if p.startswith('/upload') %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="3.5" width="16" height="11" rx="1.6"/><path d="M5.5 17.5h9M6 9.5h3M11 9.5h3M6 12h6" stroke-linecap="round"/></svg>Caption a video</a>
+    <span class="group">Results</span>
+    <a href="/evaluation" {% if p == '/evaluation' %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 17h14M5.5 14V9M10 14V4.5M14.5 14v-6" stroke-linecap="round"/></svg>Evaluation</a>
+    <a href="/analysis" {% if p == '/analysis' %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3.5 5h13M3.5 9h13M3.5 13h8M3.5 17h5" stroke-linecap="round"/></svg>Language analysis</a>
+    <span class="group">Project</span>
+    <a href="/api" {% if p == '/api' %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 4c-2 0-2 1.5-2 3s-1 3-2 3c1 0 2 1.5 2 3s0 3 2 3M13 4c2 0 2 1.5 2 3s1 3 2 3c-1 0-2 1.5-2 3s0 3-2 3" stroke-linecap="round"/></svg>API</a>
+    <a href="/team" {% if p == '/team' %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="2.6"/><circle cx="14" cy="8" r="2.1"/><path d="M2.5 16.5c.6-3 2.4-4.5 4.5-4.5s3.9 1.5 4.5 4.5M12 12.3c2.6-.6 4.6.8 5.3 3.7" stroke-linecap="round"/></svg>Team</a>
+  </nav>
+</div>
+  <div class="side-foot">
+    <p>NLP course project, GIKI.</p>
+    <p>Archive: UCA test split.</p>
+  </div>
+</aside>
+<div class="page">
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  <p>Course module for the RTSAD final-year project. Archive records come from the UCA test split (Yuan et al., CVPR 2024); camera, time and anomaly-score fields are synthetic stand-ins for FYP metadata. Captions describe what the model saw; the system does not judge intent, offence or identity.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

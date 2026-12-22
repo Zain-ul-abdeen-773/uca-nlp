@@ -1,0 +1,13 @@
+method,filter,R@1,R@5,R@10,MRR,MedR,n
+BM25,none,0.23,1.18,2.05,1.15,788.0,4331
+BM25,camera,1.94,6.93,12.19,5.79,85.0,4331
+BM25,camera+6h window,8.8,30.87,46.78,20.14,12.0,4331
+TF-IDF cosine,none,0.25,1.57,2.66,1.37,720.0,4331
+TF-IDF cosine,camera,2.01,8.38,13.72,6.42,77.0,4331
+TF-IDF cosine,camera+6h window,8.89,32.46,47.43,20.64,12.0,4331
+Aligned dual encoder (ours),none,0.58,2.19,3.79,2.05,450.0,4331
+Aligned dual encoder (ours),camera,2.56,11.13,18.29,8.12,57.0,4331
+Aligned dual encoder (ours),camera+6h window,10.02,34.45,49.23,21.85,11.0,4331
+RRF(BM25 + Aligned dual encoder),none,0.46,2.29,3.93,1.97,476.0,4331
+RRF(BM25 + Aligned dual encoder),camera,2.42,10.6,17.8,7.86,60.0,4331
+RRF(BM25 + Aligned dual encoder),camera+6h window,10.16,34.54,49.3,22.06,11.0,4331

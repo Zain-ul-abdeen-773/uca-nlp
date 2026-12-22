@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}API{% endblock %}
+{% block main %}
+<article class="doc">
+<h1>API for the FYP dashboard</h1>
+<p class="lede">The same search the page uses, under the versioned path from the SRS. The full description is at <a href="/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>
+
+<table class="data">
+<thead><tr><th>Endpoint</th><th>Purpose</th><th>Responses</th></tr></thead>
+<tbody>
+<tr><td><code>POST /api/v1/search</code></td><td>Description search within filters, or filter-only fallback</td><td>200 ranked records with <code>mode</code>; 400 invalid; 422 not processable</td></tr>
+<tr><td><code>GET /api/v1/events</code></td><td>List records by camera, time and score, newest first</td><td>200 with <code>next_cursor</code></td></tr>
+<tr><td><code>GET /api/v1/events/{evidence_id}</code></td><td>One record with stored captions and source timeline</td><td>200; 404</td></tr>
+<tr><td><code>GET /api/v1/health</code></td><td>Index and captioning-model status</td><td>200</td></tr>
+<tr><td><code>POST /api/v1/uploads</code></td><td>Upload a video (multipart field <code>video</code>; optional <code>title</code>, <code>camera</code>, <code>segment_s</code>, <code>decoding</code>) to be captioned by our trained SwinBERT</td><td>202 with the upload and its <code>page_url</code>; 400 invalid; 413 over 2 GiB; 503 no model</td></tr>
+<tr><td><code>GET /api/v1/uploads/{id}</code></td><td>Status, progress and captions of one upload (poll until <code>status</code> is <code>done</code>)</td><td>200; 404</td></tr>
+<tr><td><code>GET /api/v1/uploads</code></td><td>All uploads, newest first</td><td>200</td></tr>
+<tr><td><code>DELETE /api/v1/uploads/{id}</code></td><td>Remove an upload and its captions</td><td>204; 404; 409 while captioning</td></tr>
+<tr><td><code>GET /uploads/{id}/captions.vtt</code></td><td>Captions as a WebVTT subtitle file</td><td>200; 404</td></tr>
+</tbody>
+</table>
+
+<h2>Example</h2>
+<pre><code>curl -s -X POST http://127.0.0.1:5000/api/v1/search \
+  -H 'Content-Type: application/json' \
+  -d '{"query": "white car hit a motorcycle on camera 4",
+       "method": "hybrid", "index": "generated",
+       "filters": {"min_score": 1.0}, "page_size": 5}'</code></pre>
+<p>The response holds <code>mode</code> (hybrid, semantic, lexical or fallback), the filters read from the request in <code>interpreted</code>, any <code>ambiguities</code> that need a choice, the ranked <code>results</code> and a <code>next_cursor</code>. Pages hold at most 100 records.</p>
+
+<h2>Captioning a video</h2>
+<pre><code>curl -s -F video=@D:\demo\clip1.mp4 -F segment_s=8 -F decoding=beam3 \
+  http://127.0.0.1:5000/api/v1/uploads
+curl -s http://127.0.0.1:5000/api/v1/uploads/&lt;id&gt;</code></pre>
+<p>Each finished window in <code>segments</code> holds <code>start_s</code>, <code>end_s</code>, <code>caption</code>, <code>mean_log_prob</code> (average log-probability per generated word) and the seconds it took. Uploads are captioned one at a time in the order received.</p>
+
+<h2>Errors</h2>
+<pre><code>{"code": "query_not_processable",
+ "message": "The request could not be processed: The request contains no words that can be interpreted.",
+ "request_id": "3f9c1a20b7d44e1c", "retryable": false, "details": {}}</code></pre>
+<p>Every response carries an <code>X-Request-ID</code> header. Sign-in and roles (SRS NFR-SEC-06 to 09) are enforced by the FYP dashboard, not by this module.</p>
+</article>
+{% endblock %}

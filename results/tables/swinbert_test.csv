@@ -1,0 +1,6 @@
+System,BLEU-1,BLEU-2,BLEU-3,BLEU-4,METEOR,ROUGE-L,CIDEr
+"SwinBERT, UCA paper (clip protocol)",25.02,15.6,9.98,6.33,11.15,27.16,25.29
+"Released SwinBERT captions, event level",23.33,14.22,9.1,5.85,9.96,25.81,20.3
+"Ours, greedy",27.74,15.1,8.38,4.06,10.43,26.19,13.87
+"Ours, greedy, no repeated trigrams",27.41,14.88,8.24,3.91,10.57,25.54,14.85
+"Ours, beam 3, no repeated trigrams",28.67,15.0,7.55,3.78,10.64,24.58,15.77

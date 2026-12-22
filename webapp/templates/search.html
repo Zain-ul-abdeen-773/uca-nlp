@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% macro opt(name, value, current, label, note='') %}
+<label class="opt"><input type="radio" form="sf" name="{{ name }}" value="{{ value }}" {% if current == value %}checked{% endif %}>
+  <span>{{ label }}{% if note %}<small>{{ note }}</small>{% endif %}</span></label>
+{% endmacro %}
+{% block main %}
+<section class="search-top">
+  <h1>Search the evidence archive</h1>
+  <p class="lede">Describe what happened in plain words. Camera numbers, times and score limits written in the sentence become filters automatically.</p>
+  <form id="sf" class="qbar" method="get" action="/" role="search">
+    <svg class="qicon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5" stroke-linecap="round"/></svg>
+    <label for="q" class="vh">Description</label>
+    <input id="q" name="q" type="search" value="{{ q }}" placeholder="e.g. person crouching near a parked car on camera 3 at night" autocomplete="off" maxlength="500">
+    <button type="submit" class="primary">Search</button>
+  </form>
+</section>
+
+<div class="search-grid">
+  <aside class="filters" aria-label="Search options">
+    <fieldset>
+      <legend>Search captions written by</legend>
+      {{ opt('index', 'generated', index, 'Released SwinBERT', 'Captions published with UCA') }}
+      {% if 'ours' in health.indexes %}{{ opt('index', 'ours', index, 'Our trained SwinBERT', 'Trained by the team on an RTX 4070 Super') }}{% endif %}
+      {{ opt('index', 'uploads', index, 'Your uploaded videos', n_uploads ~ ' captioned video' ~ ('' if n_uploads == 1 else 's')) }}
+      {{ opt('index', 'reference', index, 'Human annotators', 'Research comparison only') }}
+    </fieldset>
+    <fieldset>
+      <legend>Ranking</legend>
+      {{ opt('method', 'hybrid', method, 'Hybrid', 'Keyword and meaning, fused') }}
+      {{ opt('method', 'semantic', method, 'Semantic', 'Aligned dual encoder') }}
+      {{ opt('method', 'lexical', method, 'Keyword', 'BM25') }}
+      {{ opt('method', 'fallback', method, 'Filters only', 'Newest first') }}
+    </fieldset>
+    <details {% if cameras or min_score or t_from or t_to or terms %}open{% endif %}>
+      <summary>Camera, time and score</summary>
+      <div class="stack">
+        <label class="field">Cameras
+          <select form="sf" name="camera" multiple size="5">
+            {% for c in all_cameras %}<option {% if c in cameras %}selected{% endif %}>{{ c }}</option>{% endfor %}
+          </select></label>
+        <label class="field">From (UTC)<input form="sf" type="datetime-local" name="from" value="{{ t_from }}"></label>
+        <label class="field">To (UTC)<input form="sf" type="datetime-local" name="to" value="{{ t_to }}"></label>
+        <label class="field">Minimum anomaly score<input form="sf" type="number" name="min_score" step="0.1" min="0" value="{{ min_score }}"></label>
+        <label class="field">Caption terms <small>Used when no description is given</small>
+          <select form="sf" name="term" multiple size="4">
+            {% for t in vocab %}<option {% if t in terms %}selected{% endif %}>{{ t }}</option>{% endfor %}
+          </select></label>
+      </div>
+    </details>
+    <button type="submit" form="sf" class="apply">Apply</button>
+  </aside>
+
+  <section class="results" aria-live="polite">
+  {% if health.semantic_index != 'available' and index != 'uploads' %}
+  <p class="banner warn" role="status"><strong>Description search is unavailable.</strong> Filters still work. Run <code>python scripts/run_all.py --only retrieval</code> to rebuild the index.</p>
+  {% endif %}
+  {% if error %}
+  <p class="banner error" role="alert"><strong>{{ error }}</strong> Rephrase the description, or use the filters on their own.</p>
+  {% endif %}
+
+  {% if up_hits is defined %}
+    <div class="res-head">
+      <p class="count"><strong>{{ up_hits|length }}</strong> caption window{{ '' if up_hits|length == 1 else 's' }} from your uploaded videos{% if q %}, ranked by keyword match (BM25){% endif %}</p>
+    </div>
+    {% if not up_hits %}
+    <div class="empty"><p><strong>No uploaded captions match.</strong> {% if n_uploads %}Try other words.{% else %}No video has been captioned yet.{% endif %} <a href="/upload">Caption a video</a> to add it to the archive.</p></div>
+    {% else %}
+    <ol class="hits">
+      {% for s in up_hits %}
+      <li class="hit">
+        <a class="thumb" href="/uploads/{{ s.upload.id }}?t={{ s.start_s }}" style="background-image: url('/uploads/{{ s.upload.id }}/grid/{{ s.k }}.jpg')" aria-label="Open {{ s.upload.title }} at {{ s.start_s }} seconds"></a>
+        <div>
+          <div class="meta"><a class="evid" href="/uploads/{{ s.upload.id }}?t={{ s.start_s }}">{{ s.upload.title }}</a><span>{{ s.upload.camera }}</span><span class="num">{{ '%.1f'|format(s.start_s) }}–{{ '%.1f'|format(s.end_s) }} s</span></div>
+          <p class="cap">{{ s.caption|highlight(s.matched_terms) }}</p>
+          <div class="strip" role="img" aria-label="Window {{ s.start_s }} to {{ s.end_s }} seconds of {{ s.upload.duration_s }} seconds">
+            <span class="win" style="left: {{ (100 * s.start_s / s.upload.duration_s)|round(2) }}%; width: {{ [100 * (s.end_s - s.start_s) / s.upload.duration_s, 0.8]|max|round(2) }}%"></span>
+          </div>
+        </div>
+        <div class="score">
+          {% if s.match_score is defined %}<span class="sc num">{{ '%.1f'|format(s.match_score) }}</span><span class="sc-l">keyword match score</span>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+
+  {% elif res %}
+    <div class="res-head">
+      <p class="count"><strong>{{ "{:,}".format(res.total) }}</strong> stored record{{ '' if res.total == 1 else 's' }}
+        {% if res.mode == 'fallback' %}match the filters, newest first{% else %}ranked by {{ {'hybrid':'hybrid (keyword + semantic)','semantic':'semantic similarity','lexical':'keyword match (BM25)'}[res.mode] }}{% endif %}</p>
+      {% if res.semantic_text %}<p class="read">Description used: “{{ res.semantic_text }}”</p>{% endif %}
+      {% if res.interpreted %}<ul class="chips" aria-label="Filters read from the request">{% for i in res.interpreted %}<li>{{ i }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% if res.mode == 'fallback' %}<p class="banner info" role="status">{{ res.notice or 'Filter-only mode.' }}</p>{% endif %}
+    {% for a in res.ambiguities %}<p class="banner warn" role="status">{{ a }}</p>{% endfor %}
+
+    {% if not res.results %}
+    <div class="empty"><p><strong>No stored records match.</strong> Remove a filter or widen the time range. An empty result means nothing in the archive matched; it is not a service failure.</p></div>
+    {% else %}
+    <ol class="hits">
+      {% for r in res.results %}
+      <li class="hit">
+        {% if has_frames(r) %}
+        <a class="thumb" href="/records/{{ r.evidence_id }}" style="background-image: url('/frames/{{ r.evidence_id }}.jpg')" aria-label="Frames of {{ r.evidence_id }}"></a>
+        {% else %}
+        <a class="thumb blank" href="/records/{{ r.evidence_id }}" aria-label="Open {{ r.evidence_id }}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4.5" width="12" height="11" rx="1.5"/><path d="M14 8.5l4-2.2v7.4l-4-2.2"/></svg></a>
+        {% endif %}
+        <div>
+          <div class="meta"><a class="evid" href="/records/{{ r.evidence_id }}">{{ r.evidence_id }}</a><span>{{ r.camera_id }}</span><span class="num">{{ r.recorded_at|when }}</span></div>
+          <p class="cap">{{ (r.caption_reference if res.index == 'reference' else (r.caption_ours if res.index == 'ours' else (r.caption_best_match or r.caption_generated)))|highlight(r.matched_terms) }}</p>
+          {% if res.index == 'generated' and r.captions_generated_window|length > 1 %}
+          <p class="also">{% if r.caption_best_match and r.caption_best_match != r.caption_generated %}Best-matching caption shown. {% endif %}{{ r.captions_generated_window|length - 1 }} more caption{{ '' if r.captions_generated_window|length == 2 else 's' }} in this window</p>
+          {% endif %}
+          <div class="strip" role="img" aria-label="Event window {{ r.window_s[0] }} to {{ r.window_s[1] }} seconds of a {{ r.video_duration_s }} second recording">
+            <span class="win" style="left: {{ (100 * r.window_s[0] / r.video_duration_s)|round(2) }}%; width: {{ [100 * (r.window_s[1] - r.window_s[0]) / r.video_duration_s, 0.8]|max|round(2) }}%"></span>
+          </div>
+          <p class="strip-label num">{{ '%.1f'|format(r.window_s[0]) }}–{{ '%.1f'|format(r.window_s[1]) }} s of {{ '%.0f'|format(r.video_duration_s) }} s</p>
+        </div>
+        <div class="score">
+          <span class="sc num">{{ '%.2f'|format(r.anomaly_score) }}</span>
+          <span class="sc-l">anomaly score, not a probability</span>
+          {% if r.component_ranks %}<span class="ranks num">Keyword rank {{ r.component_ranks.bm25 }}<br>Semantic rank {{ r.component_ranks.aligned }}</span>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% if res.next_cursor %}
+    <p class="pager"><a class="button" href="?{{ request.query_string.decode()|replace('cursor=','x=') }}&cursor={{ res.next_cursor }}">Show the next 20</a></p>
+    {% endif %}
+    {% endif %}
+
+  {% elif not searched %}
+    <div class="intro">
+      <div class="panel">
+        <h2>Try a search</h2>
+        <ul class="examples">
+          {% for s in ['white car hit a motorcycle at the junction', 'two men fighting outside the shop last night', 'smoke after an explosion on camera 7', 'man climbs over the wall with a high score', 'woman takes clothes from a shelf'] %}
+          <li><a href="/?q={{ s|urlencode }}">{{ s }}</a></li>
+          {% endfor %}
+        </ul>
+        <dl class="stats">
+          <div><dt>Archive records</dt><dd class="num">{{ "{:,}".format(health.records) }}</dd></div>
+          <div><dt>Cameras</dt><dd class="num">{{ all_cameras|length }}</dd></div>
+          <div><dt>Your videos</dt><dd class="num">{{ n_uploads }}</dd></div>
+        </dl>
+      </div>
+      <div class="panel callout">
+        <h2>Caption your own footage</h2>
+        <p>Upload a video and our trained SwinBERT writes a caption for every few seconds of it. You can watch it with the captions on screen, and search it here afterwards.</p>
+        <a class="button" href="/upload">Caption a video</a>
+      </div>
+    </div>
+    {% if recent_uploads %}
+    <h2>Recently captioned</h2>
+    <ol class="hits">
+      {% for m in recent_uploads %}
+      <li class="hit">
+        <a class="thumb" href="/uploads/{{ m.id }}" style="background-image: url('/uploads/{{ m.id }}/grid/0.jpg')" aria-label="Open {{ m.title }}"></a>
+        <div>
+          <div class="meta"><a class="evid" href="/uploads/{{ m.id }}">{{ m.title }}</a><span>{{ m.camera }}</span><span class="num">{{ '%.0f'|format(m.duration_s) }} s, {{ m.segments|length }} captions</span></div>
+          <p class="cap">{{ m.segments[0].caption if m.segments else '' }}</p>
+        </div>
+        <div class="score"></div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  {% endif %}
+  </section>
+</div>
+{% endblock %}

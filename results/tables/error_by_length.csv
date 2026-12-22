@@ -1,0 +1,13 @@
+index,method,length,queries,MRR,R@10
+generated,BM25,short,454.0,7.24,14.8
+generated,BM25,medium,444.0,9.14,19.4
+generated,BM25,long,412.0,11.13,24.5
+generated,Hybrid,short,454.0,10.29,21.6
+generated,Hybrid,medium,444.0,12.21,29.1
+generated,Hybrid,long,412.0,16.22,35.0
+human,BM25,short,454.0,36.03,52.9
+human,BM25,medium,444.0,55.61,74.8
+human,BM25,long,412.0,62.74,83.3
+human,Hybrid,short,454.0,36.04,58.1
+human,Hybrid,medium,444.0,53.45,77.5
+human,Hybrid,long,412.0,65.86,86.4

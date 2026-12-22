@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+runs/
+data/processed/events_*.jsonl
+data/processed/spacy_*.jsonl

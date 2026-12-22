@@ -1,0 +1,3 @@
+captions,mean_words,types,distinct_1,distinct_2,unique_captions_pct,truncated_pct,with_colour_pct
+human (UCA test),18.97,1699,0.021,0.14,96.7,0.8,63.3
+"SwinBERT (UCA test, mode)",12.7,248,0.005,0.018,39.3,10.8,70.8

@@ -1,0 +1,8 @@
+system,BLEU-1,BLEU-2,BLEU-3,BLEU-4,METEOR,ROUGE-L,CIDEr
+SwinBERT snippets: mode,23.33,14.22,9.1,5.85,9.96,25.81,20.3
+SwinBERT snippets: middle,25.14,15.12,9.54,5.99,10.34,26.24,20.7
+SwinBERT snippets: first,24.82,14.88,9.32,5.81,10.16,25.92,19.43
+Oracle best snippet (upper bound),34.41,22.76,15.51,10.6,14.55,33.37,46.01
+Constant consensus (blind),32.77,20.4,12.7,8.39,11.7,27.43,17.67
+"Class consensus (blind, oracle class)",33.79,22.04,14.72,10.29,12.01,28.15,23.03
+"kNN rewrite of SwinBERT (ours, k=800)",30.41,17.88,10.8,6.58,11.98,27.36,20.45

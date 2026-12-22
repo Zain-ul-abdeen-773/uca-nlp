@@ -1,0 +1,80 @@
+{
+  "course": "Natural Language Processing, BS Artificial Intelligence",
+  "institute": "Ghulam Ishaq Khan Institute of Engineering Sciences and Technology",
+  "members": [
+    {
+      "name": "Omer Khan",
+      "reg": "2023578",
+      "initials": "OK",
+      "role": "Video captioning: model, training and inference",
+      "areas": [
+        "Re-implemented SwinBERT in PyTorch: Video Swin-B encoder, BERT decoder, learnable sparse attention mask and masked-language-model training",
+        "Built the low-disk frame pipeline that reads UCF-Crime zips directly and stores 32 frames per event (23,542 events in 10.2 GB)",
+        "Ran the training on the RTX 4070 Super: trial run, memory tuning, six epochs, checkpoint selection on validation CIDEr",
+        "Designed the decoding study (greedy, trigram blocking, beam 3 and 5) chosen on validation before testing",
+        "Built video upload and captioning in the web application and the command-line demo scripts"
+      ],
+      "files": [
+        "captioning/swinbert/model.py",
+        "captioning/swinbert/train.py",
+        "captioning/swinbert/prepare_frames.py",
+        "captioning/swinbert/dataset.py",
+        "webapp/uploads.py",
+        "scripts/caption_video.py",
+        "scripts/demo_pipeline.py"
+      ],
+      "report": "Chapter 5 (Sections 5.3 to 5.7), Appendix A"
+    },
+    {
+      "name": "Zain Ul Abdeen",
+      "reg": "2023773",
+      "initials": "ZA",
+      "role": "Data, language analysis and caption evaluation",
+      "areas": [
+        "Built the UCA data pipeline: official splits, alignment of released snippet captions to each event window, synthetic FYP metadata",
+        "Ran the corpus analysis with spaCy: vocabulary, templates, part-of-speech shares, gender and identity terms, rare event words",
+        "Computed distinctive words per crime class with weighted log-odds and probed sentence embeddings for class signal",
+        "Evaluated the released SwinBERT captions with the COCO metrics and built the blind, oracle and kNN baselines",
+        "Measured caption diversity and the per-class and Normal versus anomalous breakdowns"
+      ],
+      "files": [
+        "data.py",
+        "text.py",
+        "analysis.py",
+        "captioning/metrics.py",
+        "captioning/eval_generated.py"
+      ],
+      "report": "Chapters 3 and 4, Sections 5.1 and 5.2"
+    },
+    {
+      "name": "Muhammad Umar",
+      "reg": "2023535",
+      "initials": "MU",
+      "role": "Evidence retrieval, web application and API",
+      "areas": [
+        "Implemented BM25, TF-IDF, LSA and the two SIF sentence encoders, and tuned them on validation",
+        "Designed and trained the aligned dual encoder with a symmetric InfoNCE loss, and the rank-fusion methods",
+        "Ran experiments E1 to E4 and the ablations with bootstrap confidence intervals and randomisation tests",
+        "Built the search engine, the query parser and the Flask web application with the versioned API mapped to the SRS",
+        "Re-ran retrieval with the trained model's captions"
+      ],
+      "files": [
+        "retrieval/bm25.py",
+        "retrieval/encoders.py",
+        "retrieval/align.py",
+        "retrieval/fusion.py",
+        "retrieval/benchmark.py",
+        "retrieval/engine.py",
+        "retrieval/query_parser.py",
+        "webapp/app.py"
+      ],
+      "report": "Chapters 6 and 7"
+    }
+  ],
+  "shared": [
+    "Project report, error analysis (Chapter 8), discussion and limitations",
+    "Viva preparation and the live demonstration",
+    "Automated tests for each member's components"
+  ],
+  "tools": "Reused resources: the COCO caption evaluation toolkit, torchvision's Kinetics-pretrained Video Swin-B weights, Hugging Face's bert-base-uncased, spaCy models and the UCA annotations released by Yuan et al. (CVPR 2024)."
+}

@@ -1,0 +1,9 @@
+index,method,anomalous,queries,MRR,R@10
+generated,BM25,False,537.0,10.86,25.5
+generated,BM25,True,773.0,7.89,15.1
+generated,Hybrid,False,537.0,14.82,32.6
+generated,Hybrid,True,773.0,11.41,25.4
+human,BM25,False,537.0,62.59,82.3
+human,BM25,True,773.0,43.06,61.2
+human,Hybrid,False,537.0,62.71,84.5
+human,Hybrid,True,773.0,43.41,66.0

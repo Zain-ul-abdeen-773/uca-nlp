@@ -1,0 +1,6 @@
+corpus,videos,sentences,hours_annotated,tokens,mean_words,sd_words,median_words,types,lemma_types,types_per_10k_tokens,hapax_pct_of_types,oov_token_rate_pct,oov_type_rate_pct
+UCA train (human),1165,15677,73.7,303081,19.33,10.36,17.0,3403,2369,925,29.4,,
+UCA val (human),379,3534,16.4,63119,17.86,8.99,17.0,1805,1292,869,34.3,0.72,15.5
+UCA test (human),310,4331,20.6,82158,18.97,9.64,17.0,1699,1226,737,34.5,0.43,12.3
+UCA all (human),1854,23542,110.7,448358,19.05,10.05,17.0,3849,2671,907,28.4,,
+"UCA test (SwinBERT, generated)",310,4331,20.6,55004,12.7,4.44,13.0,248,218,188,12.9,0.11,0.8

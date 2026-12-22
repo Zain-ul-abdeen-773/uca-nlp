@@ -1,0 +1,9 @@
+ablation,variant,R@1,R@5,R@10,MRR,MedR,n
+BM25 tokenisation,"lemmas, stop words removed (default)",0.23,1.18,2.05,1.15,788.0,4331
+BM25 tokenisation,"lemmas, stop words kept",0.21,1.06,1.82,1.05,844.0,4331
+BM25 tokenisation,"surface tokens, stop words removed",0.21,1.2,1.94,1.1,859.0,4331
+BM25 tokenisation,"surface tokens, stop words kept",0.18,0.99,1.75,0.96,897.0,4331
+Index text,single majority caption (BM25),0.21,0.65,1.25,0.8,1151.0,4331
+Index text,"all unique window captions (BM25, default)",0.23,1.18,2.05,1.15,788.0,4331
+Alignment,identity maps (no training) = concat features,0.35,1.45,2.54,1.38,668.0,4331
+Alignment,trained (7 epochs),0.58,2.19,3.79,2.05,450.0,4331

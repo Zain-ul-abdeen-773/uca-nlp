@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Language analysis{% endblock %}
+{% block main %}
+{% set la = j.language_analysis %}
+<article class="doc">
+<h1>What surveillance descriptions look like</h1>
+<p class="lede">Step 1 of the project: the 23,542 UCA sentences, parsed with spaCy, compared with the captions the SwinBERT model produced for the same test windows.</p>
+
+<div class="tablewrap">{{ t.corpus_stats|safe }}</div>
+
+<div class="figs">
+  <figure><img src="/figures/sentence_length.png" alt="Histogram of words per sentence, human versus generated"><figcaption>Generated captions stop near 20 words; human sentences run longer.</figcaption></figure>
+  <figure><img src="/figures/pos_distribution.png" alt="Bar chart of part-of-speech shares"><figcaption>Both are noun-heavy; the model uses fewer verbs.</figcaption></figure>
+  <figure><img src="/figures/class_distribution.png" alt="Bar chart of sentences per UCF-Crime class"><figcaption>Normal footage dominates the annotations.</figcaption></figure>
+  <figure><img src="/figures/zipf.png" alt="Log-log rank-frequency plot"><figcaption>Rank-frequency slope {{ la.zipf_exponent }}.</figcaption></figure>
+  <figure><img src="/figures/tsne_sentence_embeddings.png" alt="t-SNE scatter of sentence embeddings for four classes"><figcaption>Sentence embeddings separate some event types.</figcaption></figure>
+  <figure><img src="/figures/duration_vs_length.png" alt="Scatter of event duration against sentence length"><figcaption>Longer events get slightly longer sentences (Spearman {{ la.temporal.spearman_duration_vs_length }}).</figcaption></figure>
+</div>
+
+<h2>Findings</h2>
+<ul class="findings">
+  <li>{{ la.colour.pct_sentences_with_colour }}% of sentences name a clothing or vehicle colour; “man in black” alone appears {{ '{:,}'.format(la.colour.man_in_black_count|default(0)) }} times.</li>
+  <li>Male terms appear in {{ la.gender.pct_sentences_male_terms }}% of sentences and female terms in {{ la.gender.pct_sentences_female_terms }}%. The gender-neutral release changes {{ la.gender.pct_sentences_changed_by_masking }}% of sentences.</li>
+  <li>The model's captions use {{ la.human_vs_generated[1].types }} word types against {{ la.human_vs_generated[0].types }} in the human sentences; only {{ la.human_vs_generated[1].unique_captions_pct }}% of its event captions are unique, and {{ la.human_vs_generated[1].truncated_pct }}% stop mid-phrase.</li>
+  <li>{{ la.anomaly_terms.pct_test_refs_with_anomaly_term }}% of test references contain an anomaly verb or noun (hit, fire, gun, fall…); the generated caption repeats one in {{ la.anomaly_terms.generated_recall_any_pct }}% of those cases.</li>
+  <li>{{ la.protected_attributes.human_sentences_with_ethnicity_term }} human sentences ({{ la.protected_attributes.human_pct }}%) mention ethnicity. The FYP caption policy (REQ-CAP-10) forbids this in generated captions, so a filter is needed if the model is fine-tuned on UCA.</li>
+</ul>
+
+<h2>Distinctive words per class</h2>
+<p>Weighted log-odds with an informative Dirichlet prior (z-scores in brackets), content lemmas only.</p>
+<div class="tablewrap">{{ t.distinctive_terms|safe }}</div>
+
+<h2>Anomaly vocabulary and how often the model recovers it</h2>
+<div class="tablewrap">{{ t.anomaly_terms|safe }}</div>
+
+<h2>Human versus generated captions</h2>
+<div class="tablewrap">{{ t.human_vs_generated|safe }}</div>
+<div class="tablewrap">{{ t.pos_distribution|safe }}</div>
+</article>
+{% endblock %}

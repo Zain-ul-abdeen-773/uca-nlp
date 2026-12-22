@@ -1,0 +1,266 @@
+{
+  "test_events": 4331,
+  "results": [
+    {
+      "system": "SwinBERT snippets: mode",
+      "BLEU-1": 23.33,
+      "BLEU-2": 14.22,
+      "BLEU-3": 9.1,
+      "BLEU-4": 5.85,
+      "METEOR": 9.96,
+      "ROUGE-L": 25.81,
+      "CIDEr": 20.3
+    },
+    {
+      "system": "SwinBERT snippets: middle",
+      "BLEU-1": 25.14,
+      "BLEU-2": 15.12,
+      "BLEU-3": 9.54,
+      "BLEU-4": 5.99,
+      "METEOR": 10.34,
+      "ROUGE-L": 26.24,
+      "CIDEr": 20.7
+    },
+    {
+      "system": "SwinBERT snippets: first",
+      "BLEU-1": 24.82,
+      "BLEU-2": 14.88,
+      "BLEU-3": 9.32,
+      "BLEU-4": 5.81,
+      "METEOR": 10.16,
+      "ROUGE-L": 25.92,
+      "CIDEr": 19.43
+    },
+    {
+      "system": "Oracle best snippet (upper bound)",
+      "BLEU-1": 34.41,
+      "BLEU-2": 22.76,
+      "BLEU-3": 15.51,
+      "BLEU-4": 10.6,
+      "METEOR": 14.55,
+      "ROUGE-L": 33.37,
+      "CIDEr": 46.01
+    },
+    {
+      "system": "Constant consensus (blind)",
+      "BLEU-1": 32.77,
+      "BLEU-2": 20.4,
+      "BLEU-3": 12.7,
+      "BLEU-4": 8.39,
+      "METEOR": 11.7,
+      "ROUGE-L": 27.43,
+      "CIDEr": 17.67
+    },
+    {
+      "system": "Class consensus (blind, oracle class)",
+      "BLEU-1": 33.79,
+      "BLEU-2": 22.04,
+      "BLEU-3": 14.72,
+      "BLEU-4": 10.29,
+      "METEOR": 12.01,
+      "ROUGE-L": 28.15,
+      "CIDEr": 23.03
+    },
+    {
+      "system": "kNN rewrite of SwinBERT (ours, k=800)",
+      "BLEU-1": 30.41,
+      "BLEU-2": 17.88,
+      "BLEU-3": 10.8,
+      "BLEU-4": 6.58,
+      "METEOR": 11.98,
+      "ROUGE-L": 27.36,
+      "CIDEr": 20.45
+    }
+  ],
+  "paper_reported": {
+    "SwinBERT (paper)": {
+      "CIDEr": 25.29
+    },
+    "CoCap (paper)": {
+      "CIDEr": 21.24
+    }
+  },
+  "constant_caption": "A man in black on the right side of the screen moves to the upper left corner of the screen.",
+  "class_captions": {
+    "Abuse": "A bald policeman in black uniform walked towards the door with a stick in his hand and walked to the door.",
+    "Arrest": "A policeman got out of the police car and walked to a man in white.",
+    "Arson": "A man came to the door of a house",
+    "Assault": "The two men who hit the man left and kicked another man lying on the ground a few more times.",
+    "Burglary": "The man opened the door from the front door and entered the room.",
+    "Explosion": "A firefighter walked out of the fire truck above the road",
+    "Fighting": "The man in the white shirt walks towards the man in the gray shirt",
+    "RoadAccidents": "A white car hit a gray car parked on the roadside",
+    "Robbery": "The man with the gun pointed the gun at the man behind the counter.",
+    "Shooting": "The man in green overalls walked to the side of the man on the ground",
+    "Shoplifting": "The woman in the black and white skirt picked up the black pants on the left shelf and put it on her arm.",
+    "Stealing": "A man in black walked into the store, and there were many vehicles driving on the road.",
+    "Vandalism": "Two cars passed by on the road, and the man in yellow at the door of the store was talking to the crowd next to the store.",
+    "Normal": "A man in a blue shirt on the right side of the screen walks to the left side of the screen"
+  },
+  "knn_val_tuning_cider": {
+    "25": 13.47,
+    "50": 14.2,
+    "100": 15.89,
+    "200": 15.33,
+    "400": 16.94,
+    "800": 17.95
+  },
+  "knn_best_k": 800,
+  "per_class_cider": [
+    {
+      "system": "SwinBERT snippets: mode",
+      "Abuse": 19.8,
+      "Arrest": 23.3,
+      "Arson": 11.1,
+      "Assault": 9.1,
+      "Burglary": 10.4,
+      "Explosion": 13.9,
+      "Fighting": 8.7,
+      "Normal": 26.1,
+      "RoadAccidents": 17.2,
+      "Robbery": 6.1,
+      "Shooting": 1.1,
+      "Shoplifting": 4.7,
+      "Stealing": 9.3,
+      "Vandalism": 14.4
+    },
+    {
+      "system": "kNN rewrite of SwinBERT (ours, k=800)",
+      "Abuse": 12.6,
+      "Arrest": 22.6,
+      "Arson": 20.9,
+      "Assault": 10.1,
+      "Burglary": 12.8,
+      "Explosion": 15.0,
+      "Fighting": 10.4,
+      "Normal": 23.4,
+      "RoadAccidents": 16.7,
+      "Robbery": 18.6,
+      "Shooting": 3.0,
+      "Shoplifting": 9.8,
+      "Stealing": 20.2,
+      "Vandalism": 23.1
+    },
+    {
+      "system": "Class consensus (blind, oracle class)",
+      "Abuse": 8.3,
+      "Arrest": 25.9,
+      "Arson": 30.9,
+      "Assault": 18.5,
+      "Burglary": 20.3,
+      "Explosion": 6.3,
+      "Fighting": 4.8,
+      "Normal": 25.2,
+      "RoadAccidents": 12.4,
+      "Robbery": 40.5,
+      "Shooting": 5.9,
+      "Shoplifting": 13.0,
+      "Stealing": 28.6,
+      "Vandalism": 9.0
+    }
+  ],
+  "subsets": [
+    {
+      "system": "SwinBERT snippets: mode",
+      "subset": "Normal",
+      "events": 2665,
+      "BLEU-1": 20.12,
+      "BLEU-2": 12.6,
+      "BLEU-3": 8.36,
+      "BLEU-4": 5.55,
+      "ROUGE-L": 25.61,
+      "CIDEr": 19.32
+    },
+    {
+      "system": "SwinBERT snippets: mode",
+      "subset": "Anomalous classes",
+      "events": 1666,
+      "BLEU-1": 28.79,
+      "BLEU-2": 16.51,
+      "BLEU-3": 9.62,
+      "BLEU-4": 5.59,
+      "ROUGE-L": 26.13,
+      "CIDEr": 20.4
+    },
+    {
+      "system": "kNN rewrite of SwinBERT (ours, k=800)",
+      "subset": "Normal",
+      "events": 2665,
+      "BLEU-1": 29.38,
+      "BLEU-2": 17.81,
+      "BLEU-3": 11.1,
+      "BLEU-4": 7.02,
+      "ROUGE-L": 28.55,
+      "CIDEr": 20.19
+    },
+    {
+      "system": "kNN rewrite of SwinBERT (ours, k=800)",
+      "subset": "Anomalous classes",
+      "events": 1666,
+      "BLEU-1": 27.97,
+      "BLEU-2": 15.13,
+      "BLEU-3": 8.26,
+      "BLEU-4": 4.29,
+      "ROUGE-L": 25.45,
+      "CIDEr": 19.52
+    }
+  ],
+  "examples": [
+    {
+      "event_id": "Shooting036_x264__05",
+      "class": "Shooting",
+      "reference": "A man in red wearing a black helmet entered the room and stood at the counter",
+      "swinbert_mode": "the man in white walked to the door",
+      "knn_rewrite": "The man in the red shirt walked back to the counter, and the door opened."
+    },
+    {
+      "event_id": "Normal_Videos565_x264__13",
+      "class": "Normal",
+      "reference": "The person wearing black and white clothes walks to the bottom of the video. The person wearing black half-sleeves and the person wearing a blue top are carrying items on the white truck.",
+      "swinbert_mode": "a man in blue clothes and black pants walked to the door of the car and looked at",
+      "knn_rewrite": "A man in a blue shirt walked into the left side of the screen, walked to the counter, and then left."
+    },
+    {
+      "event_id": "Normal_Videos619_x264__11",
+      "class": "Normal",
+      "reference": "The man in white clothes and yellow shorts in the center of the screen leaves with something.",
+      "swinbert_mode": "the man in white took out the item from the table and put it on the table",
+      "knn_rewrite": "The man in the white shirt walked to the man in red, and the two talked"
+    },
+    {
+      "event_id": "Normal_Videos541_x264__110",
+      "class": "Normal",
+      "reference": "An electric car appeared in the upper left corner of the road, passed through the middle of the road, and then left from the right side of the road.",
+      "swinbert_mode": "the video switches to the left side of the video and then left",
+      "knn_rewrite": "A white car drives from the top of the camera to the road on the left side of the camera"
+    },
+    {
+      "event_id": "Robbery106_x264__01",
+      "class": "Robbery",
+      "reference": "A motorcycle with two men parked next to it.",
+      "swinbert_mode": "a man wearing a white shirt and black pants walked past the road from the left side of",
+      "knn_rewrite": "A man in a white shirt passed by on a black motorcycle"
+    },
+    {
+      "event_id": "Normal_Videos557_x264__12",
+      "class": "Normal",
+      "reference": "The person in brown uniform leaves from the right side of the video, and the video moves to the left of the shooting square",
+      "swinbert_mode": "the video switches to the lower right corner of the screen and then left",
+      "knn_rewrite": "A white car drove by on the road"
+    },
+    {
+      "event_id": "Normal_Videos556_x264__114",
+      "class": "Normal",
+      "reference": "Three cars enter the top of the video and leave from the bottom of the video",
+      "swinbert_mode": "there is a white car driving from the right side of the video and a white car is",
+      "knn_rewrite": "There is a white car driving from one side to the other on the road in the distance"
+    },
+    {
+      "event_id": "Shooting043_x264__02",
+      "class": "Shooting",
+      "reference": "A man in a black hat snatches something from a man in black clothes",
+      "swinbert_mode": "the man in black is packing things in the distance",
+      "knn_rewrite": "The man in white clothes came out of the door and walked down the steps."
+    }
+  ]
+}

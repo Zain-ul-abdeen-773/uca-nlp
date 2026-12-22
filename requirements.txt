@@ -1,0 +1,21 @@
+# core (analysis, captioning metrics, retrieval, web app)
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+spacy>=3.7
+gensim>=4.3
+pycocoevalcap>=1.2      # needs Java 8+ on PATH for METEOR and the PTB tokenizer
+rank-bm25>=0.2          # only used in tests, to cross-check our BM25
+flask>=3.0
+rich>=13                # terminal output of uca.py and the demo scripts
+opencv-python>=4.8      # video upload and captioning
+torch>=2.2              # aligned dual encoder; SwinBERT re-implementation
+pytest>=8
+# spaCy models (install after the above):
+#   python -m spacy download en_core_web_sm
+#   python -m spacy download en_core_web_lg     # GloVe-style vectors for SIF-GloVe
+# SwinBERT training on GPU additionally needs:
+#   torchvision>=0.17  transformers>=4.40  opencv-python
+# optional: sentence-transformers (SBERT encoder, needs Hugging Face access)

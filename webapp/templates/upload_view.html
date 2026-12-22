@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}{{ m.title }}{% endblock %}
+{% block main %}
+<p class="crumb"><a href="/upload">Caption a video</a></p>
+<h1>{{ m.title }}</h1>
+<p class="lede" id="sub">{{ m.camera }}. {{ m.original_name }}{% if m.duration_s is defined %}, {{ '%.1f'|format(m.duration_s) }} s at {{ m.width }}×{{ m.height }}{% endif %}. {{ m.decoding_label }}, one caption every {{ '%g'|format(m.segment_used_s if m.segment_used_s is defined else m.segment_s) }} s.</p>
+
+<div class="panel progress" id="progress" {% if m.status == 'done' %}hidden{% endif %}>
+  <div class="ptxt"><strong id="stage">{% if m.status == 'error' %}Captioning failed{% elif m.status == 'queued' %}Waiting to start{% elif m.status == 'loading_model' %}Loading the trained model onto the GPU{% else %}Captioning{% endif %}</strong><span class="num" id="pct">{{ m.progress }}%</span></div>
+  <div class="bar gold"><span id="pfill" style="width: {{ m.progress }}%"></span></div>
+  <p class="muted" id="perr" style="margin:8px 0 0">{% if m.status == 'error' %}{{ m.error }}{% else %}Captions appear below as each window is finished. You can watch the video meanwhile.{% endif %}</p>
+</div>
+
+<div class="watch">
+  <div class="monitor">
+    <div class="stage" id="stage-box">
+      {% if m.playable %}
+      <video id="vid" src="/uploads/{{ m.id }}/video" controls preload="metadata" playsinline></video>
+      {% else %}
+      <img id="still" alt="Frames of the selected window" style="width:100%;height:100%;object-fit:contain;display:block">
+      <p class="nofmt" id="nofmt">This browser cannot play {{ m.file.rsplit('.', 1)[-1]|upper }} files. Select a caption to see the 32 frames the model used.</p>
+      {% endif %}
+      <div class="subtitle" id="subtitle" aria-live="polite"></div>
+    </div>
+    <div class="mon-bar">
+      <span id="now" class="num">Caption window –</span>
+      <label><input type="checkbox" id="showsub" checked> Captions on video</label>
+    </div>
+    <div class="lane" id="lane" role="group" aria-label="Caption windows across the video"><span class="head" id="head"></span></div>
+    <div class="lane-scale num"><span>0 s</span><span id="dur">{{ '%.0f s'|format(m.duration_s) if m.duration_s is defined else '' }}</span></div>
+  </div>
+
+  <section class="transcript" aria-label="Captions">
+    <header><h2>Captions</h2><p id="tcount">{{ m.segments|length }} window{{ '' if m.segments|length == 1 else 's' }}. Select one to jump to it.</p></header>
+    <ol id="tlist">
+      {% for s in m.segments %}
+      <li><button type="button" class="tline" data-k="{{ s.k }}"><span class="t">{{ '%.1f'|format(s.start_s) }}–{{ '%.1f'|format(s.end_s) }} s</span><span><span class="c">{{ s.caption }}</span></span></button></li>
+      {% endfor %}
+    </ol>
+    {% if not m.segments %}<p class="pending" id="tpending">No captions yet.</p>{% endif %}
+  </section>
+</div>
+
+<h2>What the model saw</h2>
+<div class="frames-now">
+  <figure style="margin:0">
+    <img id="grid" alt="The 32 frames sampled from the selected window" {% if m.segments %}src="/uploads/{{ m.id }}/grid/0.jpg"{% endif %}>
+    <figcaption id="gridcap">32 frames sampled evenly from the selected window, resized to 224×224 and read left to right, top to bottom. This is the exact input of the video encoder.</figcaption>
+  </figure>
+  <div class="panel">
+    <dl class="kv" id="kv">
+      <dt>Status</dt><dd id="kv-status">{{ m.status }}</dd>
+      <dt>Windows</dt><dd id="kv-win">{{ m.windows if m.windows is defined else '–' }}</dd>
+      <dt>Frames per window</dt><dd>32</dd>
+      <dt>Decoding</dt><dd>{{ m.decoding_label }}</dd>
+      <dt>Device</dt><dd id="kv-dev">{{ m.device if m.device is defined else '–' }}</dd>
+      <dt>Total time</dt><dd id="kv-time">{{ ('%.1f s'|format(m.seconds_total)) if m.seconds_total is defined else '–' }}</dd>
+      <dt>Per window</dt><dd id="kv-per">–</dd>
+    </dl>
+    <div class="actions">
+      <a class="button" href="/uploads/{{ m.id }}/captions.vtt">Download captions (WebVTT)</a>
+      <a class="button" href="/api/v1/uploads/{{ m.id }}">JSON</a>
+      <a class="button" href="/?index=uploads&q=">Search uploads</a>
+    </div>
+    <form method="post" action="/uploads/{{ m.id }}/delete" style="margin-top:14px">
+      <details><summary class="muted" style="cursor:pointer;font-size:.88rem">Delete this video</summary>
+        <p class="muted" style="font-size:.85rem">Removes the video, its frames and captions from this computer.</p>
+        <button type="submit" class="danger">Delete video</button></details>
+    </form>
+  </div>
+</div>
+
+<script id="data" type="application/json">{{ m|tojson }}</script>
+<script>
+(function () {
+  let M = JSON.parse(document.getElementById('data').textContent);
+  const vid = document.getElementById('vid'), still = document.getElementById('still');
+  const sub = document.getElementById('subtitle'), showsub = document.getElementById('showsub');
+  const lane = document.getElementById('lane'), head = document.getElementById('head'), list = document.getElementById('tlist');
+  const grid = document.getElementById('grid'), now = document.getElementById('now');
+  const startT = {{ (t if t is not none else 'null') }};
+  let cur = -1;
+  const fmt = s => s.toFixed(1);
+  const dur = () => M.duration_s || (vid && vid.duration) || 1;
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+  function render() {
+    const S = M.segments || [];
+    list.innerHTML = S.map(s => {
+      const p = Math.exp(s.mean_log_prob);
+      return '<li><button type="button" class="tline" data-k="' + s.k + '"><span class="t">' + fmt(s.start_s) + '–' + fmt(s.end_s) + ' s</span>' +
+        '<span><span class="c">' + esc(s.caption) + '</span><span class="conf"><span class="bar"><span style="width:' + (100 * p).toFixed(0) + '%"></span></span>' +
+        'avg. word probability ' + p.toFixed(2) + '</span></span></button></li>'; }).join('');
+    const tp = document.getElementById('tpending'); if (tp) tp.hidden = S.length > 0;
+    document.getElementById('tcount').textContent = S.length + ' window' + (S.length === 1 ? '' : 's') +
+      (M.status === 'done' ? '. Select one to jump to it.' : (M.windows ? ' of ' + M.windows + ' so far.' : ' so far.'));
+    lane.querySelectorAll('.seg').forEach(e => e.remove());
+    S.forEach(s => { const e = document.createElement('span'); e.className = 'seg'; e.dataset.k = s.k; e.title = fmt(s.start_s) + '–' + fmt(s.end_s) + ' s: ' + s.caption;
+      e.style.left = (100 * s.start_s / dur()) + '%'; e.style.width = (100 * (s.end_s - s.start_s) / dur()) + '%'; lane.insertBefore(e, head); });
+    if (M.duration_s) document.getElementById('dur').textContent = M.duration_s.toFixed(0) + ' s';
+    document.getElementById('kv-status').textContent = {done: 'Captioned', error: 'Failed', queued: 'Waiting', loading_model: 'Loading model', captioning: 'Captioning'}[M.status] || M.status;
+    if (M.windows) document.getElementById('kv-win').textContent = M.windows;
+    if (M.device) document.getElementById('kv-dev').textContent = M.device === 'cuda' ? 'GPU (CUDA)' : M.device.toUpperCase();
+    if (M.seconds_total) document.getElementById('kv-time').textContent = M.seconds_total.toFixed(1) + ' s';
+    if (S.length) document.getElementById('kv-per').textContent = (S.reduce((a, s) => a + s.seconds, 0) / S.length).toFixed(2) + ' s';
+    const k = cur; cur = -1; select(k < 0 && S.length ? 0 : k, 'quiet');
+  }
+
+  function select(k, seek) {
+    const S = M.segments || [];
+    if (k < 0 || k >= S.length) { sub.textContent = ''; return; }
+    const s = S[k];
+    if (k !== cur) {
+      cur = k;
+      list.querySelectorAll('.tline').forEach(b => b.classList.toggle('on', +b.dataset.k === k));
+      lane.querySelectorAll('.seg').forEach(b => b.classList.toggle('on', +b.dataset.k === k));
+      const on = list.querySelector('.tline.on');
+      if (on) { const li = on.parentElement; if (li.offsetTop < list.scrollTop || li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = li.offsetTop - 8; }
+      grid.src = '/uploads/' + M.id + '/grid/' + k + '.jpg';
+      document.getElementById('gridcap').textContent = 'Window ' + (k + 1) + ', ' + fmt(s.start_s) + '–' + fmt(s.end_s) + ' s: 32 frames sampled evenly, resized to 224×224, read left to right and top to bottom. This is the exact input of the video encoder.';
+      now.textContent = 'Window ' + (k + 1) + ' of ' + S.length + ', ' + fmt(s.start_s) + '–' + fmt(s.end_s) + ' s';
+      if (still) { still.src = grid.src; const n = document.getElementById('nofmt'); if (n) n.hidden = true; }
+    }
+    sub.textContent = s.caption;
+    if (seek === true && vid) { vid.currentTime = s.start_s + 0.05; vid.play().catch(() => {}); }
+  }
+
+  function at(t) { const S = M.segments || []; for (let i = S.length - 1; i >= 0; i--) if (t >= S[i].start_s - 1e-3) return t <= S[i].end_s + 1e-3 ? i : -1; return -1; }
+  if (vid) {
+    vid.addEventListener('timeupdate', () => { const k = at(vid.currentTime); if (k >= 0) select(k, 'quiet'); else sub.textContent = '';
+      head.style.left = (100 * vid.currentTime / dur()) + '%'; });
+    vid.addEventListener('loadedmetadata', () => { if (!M.duration_s) render(); if (startT !== null) vid.currentTime = startT + 0.05; });
+  }
+  list.addEventListener('click', e => { const b = e.target.closest('.tline'); if (b) select(+b.dataset.k, true); });
+  lane.addEventListener('click', e => {
+    const b = e.target.closest('.seg'); if (b) { select(+b.dataset.k, true); return; }
+    if (vid) { const r = lane.getBoundingClientRect(); vid.currentTime = dur() * (e.clientX - r.left) / r.width; } });
+  showsub.addEventListener('change', () => sub.classList.toggle('off', !showsub.checked));
+
+  render();
+  if (startT !== null) { const k = at(startT); if (k >= 0) select(k, 'quiet'); }
+
+  function poll() {
+    if (M.status === 'done' || M.status === 'error') return;
+    fetch('/api/v1/uploads/' + M.id).then(r => r.json()).then(d => {
+      const grew = (d.segments || []).length !== (M.segments || []).length || d.status !== M.status;
+      M = d;
+      document.getElementById('pfill').style.width = d.progress + '%';
+      document.getElementById('pct').textContent = d.progress + '%';
+      document.getElementById('stage').textContent = {queued: 'Waiting to start', loading_model: 'Loading the trained model onto the GPU',
+        captioning: 'Captioning window ' + Math.min((d.segments || []).length + 1, d.windows || 1) + ' of ' + (d.windows || '…'),
+        done: 'Done', error: 'Captioning failed'}[d.status];
+      if (d.status === 'error') document.getElementById('perr').textContent = d.error;
+      if (d.status === 'done') document.getElementById('progress').hidden = true;
+      if (grew) render();
+      setTimeout(poll, 1200);
+    }).catch(() => setTimeout(poll, 3000));
+  }
+  poll();
+})();
+</script>
+{% endblock %}

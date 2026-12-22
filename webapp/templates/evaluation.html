@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Evaluation{% endblock %}
+{% block main %}
+<article class="doc">
+<h1>How well does it work?</h1>
+<p class="lede">All numbers below come from the files in <code>results/</code>, produced by <code>scripts/run_all.py</code>. Settings were chosen on the validation split and measured once on the test split.</p>
+
+<h2>Captioning: SwinBERT outputs released with UCA</h2>
+<p>Event-level scores on the UCA test split ({{ j.captioning.test_events if j.captioning else '' }} events, one reference each). The released captions are per 16-frame snippet, so they are aggregated over each event window; this is not the paper's clip protocol. The paper reports CIDEr 25.29 for SwinBERT and 21.24 for CoCap under its own protocol.</p>
+<div class="tablewrap">{{ t.captioning_test|safe }}</div>
+<p class="note">Blind baselines never look at the video. When a constant sentence beats the model on BLEU and METEOR, the metrics are rewarding template language (“a man in black … on the right side of the screen”) more than visual grounding.</p>
+<h3>CIDEr by class</h3>
+<div class="tablewrap">{{ t.captioning_per_class_cider|safe }}</div>
+
+<h2>Captioning: our own SwinBERT, trained on an RTX 4070 Super</h2>
+<p>Frozen Video Swin-B, BERT-base and a learnable sparse mask, trained on all 23,542 UCA events for 6 epochs (22 minutes each). The epoch with the best validation CIDEr (epoch 3) was kept, and the decoding setting was chosen on validation before the test set was decoded.</p>
+<figure><img src="/figures/swinbert_val_cider.png" alt="Line chart of validation CIDEr per training epoch"></figure>
+<h3>Validation after each epoch (600 events, greedy decoding)</h3>
+<div class="tablewrap">{{ t.swinbert_training_validation|safe }}</div>
+<h3>Decoding settings (validation)</h3>
+<div class="tablewrap">{{ t.swinbert_decoding_validation|safe }}</div>
+<h3>Test results (4,331 events)</h3>
+<div class="tablewrap">{{ t.swinbert_test|safe }}</div>
+<h3>Caption diversity on test</h3>
+<div class="tablewrap">{{ t.swinbert_caption_diversity|safe }}</div>
+<p class="note">Our captions are fluent but collapse onto a few templates: one sentence describes 989 test events. That is why their CIDEr stays low, and why they retrieve worse than the released captions below.</p>
+
+<h2>Retrieval</h2>
+<h3>E2: same queries, same windows, human versus generated captions</h3>
+<figure><img src="/figures/retrieval_E2.png" alt="Bar chart of MRR per method for a human-caption index and a SwinBERT-caption index"><figcaption>The gap between the two indexes is the cost of captioning errors; the retrieval methods are identical.</figcaption></figure>
+<div class="tablewrap">{{ t.retrieval_E2_video_human_vs_generated|safe }}</div>
+
+<h3>E1: one human sentence finds its event among 4,331 generated-caption records</h3>
+<figure><img src="/figures/retrieval_E1.png" alt="Bar chart of R@10 and MRR per method for event-level retrieval"></figure>
+<div class="tablewrap">{{ t.retrieval_E1_event_generated|safe }}</div>
+
+<h3>E3: UCA-100 with hand-written operator queries</h3>
+<p class="note">The provisional queries were written from the reference sentences, which favours the human-caption index. Treat its human-index scores as an upper bound until the team rewrites the queries from the footage.</p>
+<div class="tablewrap">{{ t.retrieval_E3_uca100|safe }}</div>
+
+<h3>E4: metadata filters (synthetic camera and time fields)</h3>
+<div class="tablewrap">{{ t.retrieval_E4_filters|safe }}</div>
+
+<h3>Retrieval with our own captions</h3>
+<figure><img src="/figures/retrieval_E2_indexes.png" alt="Bar chart of E2 MRR for human, released and our captions"><figcaption>Same queries and time windows; only the index text changes.</figcaption></figure>
+<div class="tablewrap">{{ t.retrieval_own_captions|safe }}</div>
+
+<h3>Ablations</h3>
+<div class="tablewrap">{{ t.retrieval_ablations|safe }}</div>
+</article>
+{% endblock %}

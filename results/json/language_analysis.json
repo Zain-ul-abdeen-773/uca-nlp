@@ -1,0 +1,1467 @@
+{
+  "corpus_stats": [
+    {
+      "corpus": "UCA train (human)",
+      "videos": 1165,
+      "sentences": 15677,
+      "hours_annotated": 73.7,
+      "tokens": 303081,
+      "mean_words": 19.33,
+      "sd_words": 10.36,
+      "median_words": 17.0,
+      "types": 3403,
+      "lemma_types": 2369,
+      "types_per_10k_tokens": 925,
+      "hapax_pct_of_types": 29.4
+    },
+    {
+      "corpus": "UCA val (human)",
+      "videos": 379,
+      "sentences": 3534,
+      "hours_annotated": 16.4,
+      "tokens": 63119,
+      "mean_words": 17.86,
+      "sd_words": 8.99,
+      "median_words": 17.0,
+      "types": 1805,
+      "lemma_types": 1292,
+      "types_per_10k_tokens": 869,
+      "hapax_pct_of_types": 34.3,
+      "oov_token_rate_pct": 0.72,
+      "oov_type_rate_pct": 15.5
+    },
+    {
+      "corpus": "UCA test (human)",
+      "videos": 310,
+      "sentences": 4331,
+      "hours_annotated": 20.6,
+      "tokens": 82158,
+      "mean_words": 18.97,
+      "sd_words": 9.64,
+      "median_words": 17.0,
+      "types": 1699,
+      "lemma_types": 1226,
+      "types_per_10k_tokens": 737,
+      "hapax_pct_of_types": 34.5,
+      "oov_token_rate_pct": 0.43,
+      "oov_type_rate_pct": 12.3
+    },
+    {
+      "corpus": "UCA all (human)",
+      "videos": 1854,
+      "sentences": 23542,
+      "hours_annotated": 110.7,
+      "tokens": 448358,
+      "mean_words": 19.05,
+      "sd_words": 10.05,
+      "median_words": 17.0,
+      "types": 3849,
+      "lemma_types": 2671,
+      "types_per_10k_tokens": 907,
+      "hapax_pct_of_types": 28.4
+    },
+    {
+      "corpus": "UCA test (SwinBERT, generated)",
+      "videos": 310,
+      "sentences": 4331,
+      "hours_annotated": 20.6,
+      "tokens": 55004,
+      "mean_words": 12.7,
+      "sd_words": 4.44,
+      "median_words": 13.0,
+      "types": 248,
+      "lemma_types": 218,
+      "types_per_10k_tokens": 188,
+      "hapax_pct_of_types": 12.9,
+      "oov_token_rate_pct": 0.11,
+      "oov_type_rate_pct": 0.8
+    }
+  ],
+  "pos": {
+    "UCA all (human)": {
+      "NOUN": 26.98,
+      "VERB": 12.16,
+      "ADP": 17.2,
+      "DET": 20.62,
+      "ADJ": 9.31,
+      "PRON": 2.09,
+      "ADV": 3.13,
+      "CCONJ": 4.46,
+      "AUX": 1.53,
+      "NUM": 1.1,
+      "PART": 0.72,
+      "SCONJ": 0.11,
+      "noun_verb_ratio": 2.22
+    },
+    "UCA test (human)": {
+      "NOUN": 27.26,
+      "VERB": 11.67,
+      "ADP": 17.17,
+      "DET": 21.47,
+      "ADJ": 9.45,
+      "PRON": 1.45,
+      "ADV": 3.24,
+      "CCONJ": 4.71,
+      "AUX": 1.45,
+      "NUM": 0.96,
+      "PART": 0.57,
+      "SCONJ": 0.09,
+      "noun_verb_ratio": 2.34
+    },
+    "UCA test (SwinBERT)": {
+      "NOUN": 27.9,
+      "VERB": 9.56,
+      "ADP": 17.38,
+      "DET": 23.13,
+      "ADJ": 9.27,
+      "PRON": 0.7,
+      "ADV": 3.05,
+      "CCONJ": 6.35,
+      "AUX": 1.22,
+      "NUM": 0.02,
+      "PART": 0.12,
+      "SCONJ": 0.0,
+      "noun_verb_ratio": 2.92
+    }
+  },
+  "top_lemmas": {
+    "NOUN": [
+      [
+        "man",
+        14117
+      ],
+      [
+        "car",
+        6576
+      ],
+      [
+        "road",
+        4978
+      ],
+      [
+        "side",
+        4843
+      ],
+      [
+        "woman",
+        4686
+      ],
+      [
+        "screen",
+        3587
+      ],
+      [
+        "clothe",
+        2778
+      ],
+      [
+        "people",
+        2479
+      ],
+      [
+        "video",
+        2423
+      ],
+      [
+        "door",
+        2200
+      ],
+      [
+        "shirt",
+        2107
+      ],
+      [
+        "vehicle",
+        1802
+      ],
+      [
+        "right",
+        1790
+      ],
+      [
+        "counter",
+        1787
+      ],
+      [
+        "corner",
+        1552
+      ],
+      [
+        "camera",
+        1480
+      ],
+      [
+        "hand",
+        1477
+      ],
+      [
+        "left",
+        1461
+      ],
+      [
+        "top",
+        1343
+      ],
+      [
+        "bottom",
+        1315
+      ]
+    ],
+    "VERB": [
+      [
+        "walk",
+        7165
+      ],
+      [
+        "drive",
+        3727
+      ],
+      [
+        "leave",
+        2787
+      ],
+      [
+        "wear",
+        2609
+      ],
+      [
+        "pass",
+        1902
+      ],
+      [
+        "turn",
+        1473
+      ],
+      [
+        "take",
+        1411
+      ],
+      [
+        "come",
+        1377
+      ],
+      [
+        "look",
+        1341
+      ],
+      [
+        "enter",
+        1329
+      ],
+      [
+        "stand",
+        1136
+      ],
+      [
+        "put",
+        1073
+      ],
+      [
+        "talk",
+        954
+      ],
+      [
+        "stop",
+        931
+      ],
+      [
+        "hold",
+        915
+      ],
+      [
+        "appear",
+        868
+      ],
+      [
+        "move",
+        829
+      ],
+      [
+        "get",
+        787
+      ],
+      [
+        "sit",
+        729
+      ],
+      [
+        "push",
+        723
+      ]
+    ],
+    "ADJ": [
+      [
+        "black",
+        5748
+      ],
+      [
+        "white",
+        5382
+      ],
+      [
+        "left",
+        4291
+      ],
+      [
+        "right",
+        3424
+      ],
+      [
+        "blue",
+        2502
+      ],
+      [
+        "red",
+        1894
+      ],
+      [
+        "upper",
+        1507
+      ],
+      [
+        "several",
+        1461
+      ],
+      [
+        "yellow",
+        1071
+      ],
+      [
+        "gray",
+        1050
+      ],
+      [
+        "green",
+        905
+      ],
+      [
+        "low",
+        806
+      ],
+      [
+        "many",
+        768
+      ],
+      [
+        "half",
+        594
+      ],
+      [
+        "electric",
+        472
+      ],
+      [
+        "pink",
+        466
+      ],
+      [
+        "old",
+        432
+      ],
+      [
+        "short",
+        376
+      ],
+      [
+        "brown",
+        366
+      ],
+      [
+        "small",
+        316
+      ]
+    ]
+  },
+  "colour": {
+    "pct_sentences_with_colour": 63.0,
+    "pct_generated_with_colour": 70.8,
+    "top_colours": [
+      [
+        "black",
+        6540
+      ],
+      [
+        "white",
+        6165
+      ],
+      [
+        "blue",
+        3302
+      ],
+      [
+        "red",
+        2353
+      ],
+      [
+        "yellow",
+        1132
+      ],
+      [
+        "gray",
+        1121
+      ],
+      [
+        "green",
+        1077
+      ],
+      [
+        "silver",
+        772
+      ],
+      [
+        "pink",
+        536
+      ],
+      [
+        "brown",
+        382
+      ]
+    ],
+    "top_trigrams": [
+      [
+        "the man in",
+        4618
+      ],
+      [
+        "side of the",
+        4055
+      ],
+      [
+        "of the screen",
+        3019
+      ],
+      [
+        "a man in",
+        2603
+      ],
+      [
+        "on the right",
+        2076
+      ],
+      [
+        "on the left",
+        2057
+      ],
+      [
+        "of the video",
+        1938
+      ],
+      [
+        "right side of",
+        1884
+      ],
+      [
+        "the right side",
+        1849
+      ],
+      [
+        "walked to the",
+        1818
+      ],
+      [
+        "left side of",
+        1589
+      ],
+      [
+        "man in black",
+        1476
+      ]
+    ],
+    "man_in_black_count": 1476,
+    "pct_sentences_man_in": 26.0
+  },
+  "gender": {
+    "pct_sentences_male_terms": 48.8,
+    "pct_sentences_female_terms": 17.1,
+    "pct_sentences_neutral_terms": 17.5,
+    "male_to_female_ratio": 2.85,
+    "pct_sentences_changed_by_masking": 59.0
+  },
+  "protected_attributes": {
+    "ethnicity_terms": [
+      "african",
+      "american",
+      "arab",
+      "arabic",
+      "asian",
+      "caucasian",
+      "chinese",
+      "hispanic",
+      "indian",
+      "latina",
+      "latino",
+      "mexican",
+      "negro"
+    ],
+    "human_sentences_with_ethnicity_term": 48,
+    "human_pct": 0.2,
+    "generated_test_captions_with_ethnicity_term": 0,
+    "examples": [
+      "An African-American man wearing a white T-shirt came to a glass door with a mobile phone",
+      "The African-American man's right hand keeps knocking on the door.",
+      "Another African man came from a distance"
+    ]
+  },
+  "distinctive_terms": {
+    "Abuse": [
+      [
+        "old",
+        14.15,
+        267
+      ],
+      [
+        "policeman",
+        13.08,
+        231
+      ],
+      [
+        "wheelchair",
+        9.46,
+        84
+      ],
+      [
+        "baby",
+        9.35,
+        78
+      ],
+      [
+        "bed",
+        8.93,
+        81
+      ],
+      [
+        "nanny",
+        8.44,
+        61
+      ],
+      [
+        "prisoner",
+        8.42,
+        63
+      ],
+      [
+        "dog",
+        6.63,
+        63
+      ]
+    ],
+    "Arrest": [
+      [
+        "police",
+        13.38,
+        212
+      ],
+      [
+        "policeman",
+        6.12,
+        105
+      ],
+      [
+        "officer",
+        5.31,
+        36
+      ],
+      [
+        "uniform",
+        5.28,
+        63
+      ],
+      [
+        "handcuff",
+        4.79,
+        20
+      ],
+      [
+        "control",
+        4.0,
+        20
+      ],
+      [
+        "multiple",
+        3.33,
+        24
+      ],
+      [
+        "handcuffed",
+        2.93,
+        7
+      ]
+    ],
+    "Arson": [
+      [
+        "gasoline",
+        7.69,
+        47
+      ],
+      [
+        "fire",
+        6.44,
+        77
+      ],
+      [
+        "burn",
+        5.93,
+        39
+      ],
+      [
+        "set",
+        4.11,
+        18
+      ],
+      [
+        "torch",
+        3.17,
+        8
+      ],
+      [
+        "pour",
+        3.13,
+        21
+      ],
+      [
+        "sprinkle",
+        3.04,
+        8
+      ],
+      [
+        "christmas",
+        3.04,
+        8
+      ]
+    ],
+    "Assault": [
+      [
+        "beat",
+        5.29,
+        61
+      ],
+      [
+        "stick",
+        2.33,
+        20
+      ],
+      [
+        "punch",
+        2.26,
+        15
+      ],
+      [
+        "argue",
+        2.22,
+        10
+      ],
+      [
+        "injured",
+        2.06,
+        5
+      ],
+      [
+        "ground",
+        2.06,
+        47
+      ],
+      [
+        "man",
+        1.96,
+        316
+      ],
+      [
+        "dissuade",
+        1.95,
+        5
+      ]
+    ],
+    "Burglary": [
+      [
+        "room",
+        7.76,
+        209
+      ],
+      [
+        "safe",
+        6.19,
+        32
+      ],
+      [
+        "african",
+        6.18,
+        36
+      ],
+      [
+        "american",
+        5.59,
+        32
+      ],
+      [
+        "cash",
+        5.36,
+        51
+      ],
+      [
+        "tv",
+        5.08,
+        31
+      ],
+      [
+        "door",
+        4.9,
+        255
+      ],
+      [
+        "pry",
+        4.59,
+        36
+      ]
+    ],
+    "Explosion": [
+      [
+        "fire",
+        8.51,
+        103
+      ],
+      [
+        "firefighter",
+        8.23,
+        65
+      ],
+      [
+        "pipe",
+        6.22,
+        40
+      ],
+      [
+        "smoke",
+        5.87,
+        45
+      ],
+      [
+        "explosion",
+        5.23,
+        28
+      ],
+      [
+        "water",
+        4.67,
+        53
+      ],
+      [
+        "flame",
+        4.66,
+        20
+      ],
+      [
+        "occur",
+        4.44,
+        22
+      ]
+    ],
+    "Fighting": [
+      [
+        "fight",
+        5.03,
+        48
+      ],
+      [
+        "punch",
+        4.62,
+        31
+      ],
+      [
+        "man",
+        4.13,
+        626
+      ],
+      [
+        "beat",
+        3.21,
+        39
+      ],
+      [
+        "argue",
+        3.06,
+        14
+      ],
+      [
+        "dustpan",
+        2.94,
+        7
+      ],
+      [
+        "fall",
+        2.72,
+        32
+      ],
+      [
+        "ground",
+        2.57,
+        62
+      ]
+    ],
+    "RoadAccidents": [
+      [
+        "hit",
+        8.66,
+        127
+      ],
+      [
+        "collide",
+        6.83,
+        42
+      ],
+      [
+        "accident",
+        6.52,
+        36
+      ],
+      [
+        "car",
+        6.52,
+        547
+      ],
+      [
+        "driver",
+        3.81,
+        41
+      ],
+      [
+        "motorcycle",
+        3.47,
+        95
+      ],
+      [
+        "crash",
+        3.05,
+        10
+      ],
+      [
+        "passer",
+        2.97,
+        21
+      ]
+    ],
+    "Robbery": [
+      [
+        "gun",
+        10.63,
+        154
+      ],
+      [
+        "robber",
+        8.85,
+        66
+      ],
+      [
+        "counter",
+        7.12,
+        311
+      ],
+      [
+        "threaten",
+        6.83,
+        43
+      ],
+      [
+        "man",
+        6.59,
+        1108
+      ],
+      [
+        "gangster",
+        5.86,
+        29
+      ],
+      [
+        "cashier",
+        5.71,
+        80
+      ],
+      [
+        "money",
+        5.58,
+        72
+      ]
+    ],
+    "Shooting": [
+      [
+        "arch",
+        6.21,
+        31
+      ],
+      [
+        "overall",
+        4.07,
+        21
+      ],
+      [
+        "shoot",
+        3.66,
+        30
+      ],
+      [
+        "gun",
+        3.59,
+        51
+      ],
+      [
+        "run",
+        2.12,
+        56
+      ],
+      [
+        "garage",
+        2.04,
+        8
+      ],
+      [
+        "man",
+        1.88,
+        358
+      ],
+      [
+        "house",
+        1.82,
+        37
+      ]
+    ],
+    "Shoplifting": [
+      [
+        "boss",
+        7.73,
+        54
+      ],
+      [
+        "woman",
+        7.5,
+        578
+      ],
+      [
+        "skirt",
+        7.04,
+        118
+      ],
+      [
+        "silk",
+        6.89,
+        40
+      ],
+      [
+        "dummy",
+        5.77,
+        28
+      ],
+      [
+        "put",
+        5.21,
+        178
+      ],
+      [
+        "shelf",
+        5.03,
+        122
+      ],
+      [
+        "piece",
+        4.92,
+        49
+      ]
+    ],
+    "Stealing": [
+      [
+        "motorcycle",
+        12.95,
+        334
+      ],
+      [
+        "yard",
+        8.13,
+        85
+      ],
+      [
+        "helmet",
+        6.27,
+        85
+      ],
+      [
+        "car",
+        5.8,
+        638
+      ],
+      [
+        "tire",
+        5.29,
+        26
+      ],
+      [
+        "trunk",
+        5.1,
+        42
+      ],
+      [
+        "tinker",
+        5.06,
+        26
+      ],
+      [
+        "pry",
+        5.02,
+        40
+      ]
+    ],
+    "Vandalism": [
+      [
+        "object",
+        5.45,
+        73
+      ],
+      [
+        "spray",
+        5.38,
+        33
+      ],
+      [
+        "paint",
+        5.01,
+        25
+      ],
+      [
+        "hat",
+        3.98,
+        113
+      ],
+      [
+        "throw",
+        3.95,
+        50
+      ],
+      [
+        "liquid",
+        3.83,
+        14
+      ],
+      [
+        "smash",
+        3.68,
+        28
+      ],
+      [
+        "trash",
+        3.59,
+        31
+      ]
+    ],
+    "Normal": [
+      [
+        "left",
+        22.38,
+        5426
+      ],
+      [
+        "right",
+        21.66,
+        5138
+      ],
+      [
+        "screen",
+        18.51,
+        3435
+      ],
+      [
+        "video",
+        17.52,
+        2423
+      ],
+      [
+        "side",
+        17.18,
+        4382
+      ],
+      [
+        "drive",
+        15.2,
+        3641
+      ],
+      [
+        "road",
+        14.09,
+        4296
+      ],
+      [
+        "upper",
+        12.42,
+        1461
+      ]
+    ]
+  },
+  "anomaly_terms": {
+    "table": [
+      {
+        "term": "explode",
+        "train_count": 4,
+        "train_per_10k_tokens": 0.13,
+        "test_ref_sentences": 5,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "explosion",
+        "train_count": 6,
+        "train_per_10k_tokens": 0.2,
+        "test_ref_sentences": 9,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "fire",
+        "train_count": 111,
+        "train_per_10k_tokens": 3.66,
+        "test_ref_sentences": 45,
+        "generated_recall_pct": 2.2,
+        "generated_sentences_with_term": 2
+      },
+      {
+        "term": "smoke",
+        "train_count": 30,
+        "train_per_10k_tokens": 0.99,
+        "test_ref_sentences": 24,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "burn",
+        "train_count": 31,
+        "train_per_10k_tokens": 1.02,
+        "test_ref_sentences": 18,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "flame",
+        "train_count": 6,
+        "train_per_10k_tokens": 0.2,
+        "test_ref_sentences": 4,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "gun",
+        "train_count": 183,
+        "train_per_10k_tokens": 6.04,
+        "test_ref_sentences": 42,
+        "generated_recall_pct": 7.1,
+        "generated_sentences_with_term": 27
+      },
+      {
+        "term": "shoot",
+        "train_count": 56,
+        "train_per_10k_tokens": 1.85,
+        "test_ref_sentences": 14,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 2
+      },
+      {
+        "term": "shot",
+        "train_count": 10,
+        "train_per_10k_tokens": 0.33,
+        "test_ref_sentences": 1,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "pistol",
+        "train_count": 18,
+        "train_per_10k_tokens": 0.59,
+        "test_ref_sentences": 8,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "knife",
+        "train_count": 40,
+        "train_per_10k_tokens": 1.32,
+        "test_ref_sentences": 7,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 1
+      },
+      {
+        "term": "collide",
+        "train_count": 31,
+        "train_per_10k_tokens": 1.02,
+        "test_ref_sentences": 12,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "collision",
+        "train_count": 4,
+        "train_per_10k_tokens": 0.13,
+        "test_ref_sentences": 0,
+        "generated_recall_pct": null,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "crash",
+        "train_count": 14,
+        "train_per_10k_tokens": 0.46,
+        "test_ref_sentences": 0,
+        "generated_recall_pct": null,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "hit",
+        "train_count": 188,
+        "train_per_10k_tokens": 6.2,
+        "test_ref_sentences": 45,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 2
+      },
+      {
+        "term": "knock",
+        "train_count": 78,
+        "train_per_10k_tokens": 2.57,
+        "test_ref_sentences": 20,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "fall",
+        "train_count": 124,
+        "train_per_10k_tokens": 4.09,
+        "test_ref_sentences": 28,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "fight",
+        "train_count": 66,
+        "train_per_10k_tokens": 2.18,
+        "test_ref_sentences": 20,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "punch",
+        "train_count": 41,
+        "train_per_10k_tokens": 1.35,
+        "test_ref_sentences": 6,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "kick",
+        "train_count": 93,
+        "train_per_10k_tokens": 3.07,
+        "test_ref_sentences": 9,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "beat",
+        "train_count": 114,
+        "train_per_10k_tokens": 3.76,
+        "test_ref_sentences": 27,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "slap",
+        "train_count": 20,
+        "train_per_10k_tokens": 0.66,
+        "test_ref_sentences": 2,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "steal",
+        "train_count": 15,
+        "train_per_10k_tokens": 0.49,
+        "test_ref_sentences": 0,
+        "generated_recall_pct": null,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "rob",
+        "train_count": 14,
+        "train_per_10k_tokens": 0.46,
+        "test_ref_sentences": 0,
+        "generated_recall_pct": null,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "grab",
+        "train_count": 47,
+        "train_per_10k_tokens": 1.55,
+        "test_ref_sentences": 10,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "snatch",
+        "train_count": 10,
+        "train_per_10k_tokens": 0.33,
+        "test_ref_sentences": 4,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "break",
+        "train_count": 74,
+        "train_per_10k_tokens": 2.44,
+        "test_ref_sentences": 11,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "smash",
+        "train_count": 44,
+        "train_per_10k_tokens": 1.45,
+        "test_ref_sentences": 11,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "police",
+        "train_count": 244,
+        "train_per_10k_tokens": 8.05,
+        "test_ref_sentences": 50,
+        "generated_recall_pct": 20.0,
+        "generated_sentences_with_term": 22
+      },
+      {
+        "term": "arrest",
+        "train_count": 0,
+        "train_per_10k_tokens": 0.0,
+        "test_ref_sentences": 0,
+        "generated_recall_pct": null,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "handcuff",
+        "train_count": 18,
+        "train_per_10k_tokens": 0.59,
+        "test_ref_sentences": 4,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "chase",
+        "train_count": 34,
+        "train_per_10k_tokens": 1.12,
+        "test_ref_sentences": 11,
+        "generated_recall_pct": 0.0,
+        "generated_sentences_with_term": 0
+      },
+      {
+        "term": "blood",
+        "train_count": 3,
+        "train_per_10k_tokens": 0.1,
+        "test_ref_sentences": 0,
+        "generated_recall_pct": null,
+        "generated_sentences_with_term": 0
+      }
+    ],
+    "pct_test_refs_with_anomaly_term": 8.2,
+    "generated_recall_any_pct": 3.9
+  },
+  "human_vs_generated": [
+    {
+      "captions": "human (UCA test)",
+      "mean_words": 18.97,
+      "types": 1699,
+      "distinct_1": 0.021,
+      "distinct_2": 0.14,
+      "unique_captions_pct": 96.7,
+      "truncated_pct": 0.8,
+      "with_colour_pct": 63.3
+    },
+    {
+      "captions": "SwinBERT (UCA test, mode)",
+      "mean_words": 12.7,
+      "types": 248,
+      "distinct_1": 0.005,
+      "distinct_2": 0.018,
+      "unique_captions_pct": 39.3,
+      "truncated_pct": 10.8,
+      "with_colour_pct": 70.8
+    }
+  ],
+  "generated_top_captions": [
+    [
+      "the camera zooms to the left road",
+      155
+    ],
+    [
+      "the video switches to the left side of the video and then left",
+      112
+    ],
+    [
+      "the video zooms to the left road",
+      61
+    ],
+    [
+      "the man in blue and the man in blue",
+      56
+    ],
+    [
+      "the video switches to the left side of the video",
+      56
+    ],
+    [
+      "there is a white car driving from the right side of the video and a white car is",
+      45
+    ],
+    [
+      "a man in blue and white clothes walked from the door and walked to the door",
+      44
+    ],
+    [
+      "a silver car drove past from left to left",
+      42
+    ],
+    [
+      "the man in black walked to the door",
+      37
+    ],
+    [
+      "a black car drove past the road",
+      37
+    ]
+  ],
+  "generated_top10_share_pct": 14.9,
+  "unsupported_detail_proxy": {
+    "colour_terms_not_in_reference_pct": 74.4,
+    "nouns_not_in_reference_pct": 69.4,
+    "verbs_not_in_reference_pct": 76.2
+  },
+  "temporal": {
+    "median_event_s": 11.1,
+    "mean_event_s": 16.9,
+    "events_per_video_mean": 12.7,
+    "events_per_video_max": 1179,
+    "spearman_duration_vs_length": 0.253,
+    "spearman_p": 0.0
+  },
+  "class_sentences": {
+    "Normal": 15195,
+    "Robbery": 1134,
+    "Burglary": 1066,
+    "Stealing": 944,
+    "Shoplifting": 767,
+    "Abuse": 722,
+    "Fighting": 676,
+    "RoadAccidents": 619,
+    "Arrest": 616,
+    "Shooting": 471,
+    "Vandalism": 417,
+    "Explosion": 378,
+    "Assault": 270,
+    "Arson": 267
+  },
+  "zipf_exponent": 1.496,
+  "embedding_probe": {
+    "majority_macro_f1": 0.054,
+    "tfidf_macro_f1": 0.396,
+    "lsa_macro_f1": 0.362,
+    "sif-glove_macro_f1": 0.337,
+    "sif-w2v_macro_f1": 0.328
+  }
+}

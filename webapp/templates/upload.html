@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Caption a video{% endblock %}
+{% block main %}
+<h1>Caption a video</h1>
+<p class="lede">Upload CCTV or phone footage. Our trained SwinBERT cuts it into short windows, samples 32 frames from each one exactly as in training, and writes a caption for every window. You can then watch the video with its captions and search it with the rest of the archive.</p>
+
+{% if not captioner.available %}
+<p class="banner warn" role="status"><strong>The trained model was not found.</strong> Captioning needs the checkpoint at <code>{{ captioner.checkpoint }}</code>. Copy the training run back into <code>runs\swinbert_frozenB</code> and restart the app.</p>
+{% endif %}
+{% if error %}<p class="banner error" role="alert"><strong>{{ error }}</strong></p>{% endif %}
+
+<form id="upform" class="up-grid" method="post" action="/upload" enctype="multipart/form-data">
+  <label class="drop" id="drop">
+    <input type="file" name="video" id="file" accept="video/*,.mp4,.mov,.avi,.mkv,.webm,.m4v,.mpg,.wmv" required>
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="9" width="30" height="24" rx="3"/><path d="M35 17l8-4.5v17L35 25"/><path d="M20 27V15M15 20l5-5 5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <strong id="droptitle">Drop a video here, or choose a file</strong>
+    <p class="hint" id="drophint">MP4, MOV, AVI, MKV or WebM, up to 2 GB. Browsers play MP4 and WebM directly.</p>
+    <video id="preview" muted playsinline></video>
+    <span class="fileinfo num" id="fileinfo"></span>
+  </label>
+
+  <div class="panel settings">
+    <div class="row2">
+      <label class="field">Title <small>Shown in results</small><input type="text" name="title" id="title" maxlength="120" placeholder="From the file name"></label>
+      <label class="field">Camera label <small>Optional</small><input type="text" name="camera" maxlength="40" placeholder="e.g. Gate camera 2"></label>
+    </div>
+    <label class="field">Caption every
+      <select name="segment_s">
+        {% for s in [4, 6, 8, 10, 16] %}<option value="{{ s }}" {% if s == 8 %}selected{% endif %}>{{ s }} seconds{% if s == 8 %} (recommended){% endif %}</option>{% endfor %}
+      </select>
+      <small>Each window becomes one caption. UCA events average about 9 s. Long videos are capped at 60 windows.</small>
+    </label>
+    <fieldset>
+      <legend>Decoding</legend>
+      {% for k, d in decoding.items() %}
+      <label class="opt"><input type="radio" name="decoding" value="{{ k }}" {% if k == 'beam3' %}checked{% endif %}>
+        <span>{{ d.label }}<small>{% if k == 'beam3' %}Best test CIDEr (15.77); chosen on validation{% elif k == 'greedy_nr' %}Fastest; best BLEU-4 on test{% else %}The decoding used during training{% endif %}</small></span></label>
+      {% endfor %}
+    </fieldset>
+    <div class="upbar" id="upbar"><div class="bar"><span id="upfill"></span></div><p id="uptext" class="num">Uploading…</p></div>
+    <button type="submit" class="primary" id="go" {% if not captioner.available %}disabled{% endif %}>Upload and caption</button>
+  </div>
+</form>
+
+<h2>Captioned videos</h2>
+{% if not uploads %}
+<div class="empty"><p><strong>No videos yet.</strong> Videos you upload appear here with their status, and stay on this computer in <code>runs\uploads</code>.</p></div>
+{% else %}
+<div class="tablewrap">
+<table class="list">
+  <thead><tr><th></th><th>Title</th><th>Camera</th><th>Length</th><th>Captions</th><th>Status</th><th>Uploaded</th></tr></thead>
+  <tbody>
+  {% for m in uploads %}
+  <tr>
+    <td>{% if m.segments %}<span class="mini" style="background-image:url('/uploads/{{ m.id }}/grid/0.jpg')"></span>{% else %}<span class="mini"></span>{% endif %}</td>
+    <td><a href="/uploads/{{ m.id }}">{{ m.title }}</a></td>
+    <td>{{ m.camera }}</td>
+    <td class="num">{{ '%.0f s'|format(m.duration_s) if m.duration_s is defined else '' }}</td>
+    <td class="num">{{ m.segments|length }}{% if m.windows is defined and m.status != 'done' %} of {{ m.windows }}{% endif %}</td>
+    <td>{% if m.status == 'done' %}<span class="pill done">Captioned</span>{% elif m.status == 'error' %}<span class="pill error">Failed</span>{% elif m.status == 'queued' %}<span class="pill">Waiting</span>{% else %}<span class="pill run">Captioning {{ m.progress }}%</span>{% endif %}</td>
+    <td class="num muted">{{ m.created|ago }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+<script>
+(function () {
+  const form = document.getElementById('upform'), drop = document.getElementById('drop'), file = document.getElementById('file');
+  const prev = document.getElementById('preview'), info = document.getElementById('fileinfo'), title = document.getElementById('title');
+  const bar = document.getElementById('upbar'), fill = document.getElementById('upfill'), txt = document.getElementById('uptext'), go = document.getElementById('go');
+  const mb = n => (n / 1048576).toFixed(1) + ' MB';
+  function show(f) {
+    if (!f) return;
+    drop.classList.add('has');
+    document.getElementById('droptitle').textContent = f.name;
+    document.getElementById('drophint').textContent = 'Choose another file to replace it.';
+    info.textContent = mb(f.size);
+    if (!title.value) title.placeholder = f.name.replace(/\.[^.]+$/, '');
+    const url = URL.createObjectURL(f); prev.src = url;
+    prev.onloadedmetadata = () => { info.textContent = mb(f.size) + ', ' + prev.duration.toFixed(1) + ' s, ' + prev.videoWidth + '×' + prev.videoHeight; prev.currentTime = Math.min(1, prev.duration / 3); };
+    prev.onerror = () => { info.textContent = mb(f.size) + '. The browser cannot preview this format; it will still be captioned.'; };
+  }
+  file.addEventListener('change', () => show(file.files[0]));
+  ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, () => drop.classList.remove('over')));
+  drop.addEventListener('drop', ev => { ev.preventDefault(); if (ev.dataTransfer.files.length) { file.files = ev.dataTransfer.files; show(file.files[0]); } });
+  form.addEventListener('submit', ev => {
+    if (!file.files.length) return;
+    ev.preventDefault();
+    const fd = new FormData(form), x = new XMLHttpRequest();
+    go.disabled = true; bar.classList.add('on');
+    x.upload.onprogress = e => { if (e.lengthComputable) { const p = 100 * e.loaded / e.total; fill.style.width = p + '%'; txt.textContent = 'Uploading ' + p.toFixed(0) + '% of ' + mb(e.total); } };
+    x.onload = () => {
+      let r = {}; try { r = JSON.parse(x.responseText); } catch (e) {}
+      if (x.status === 202 && r.page_url) { txt.textContent = 'Uploaded. Opening the video…'; location.href = r.page_url; }
+      else { go.disabled = false; txt.textContent = r.message || ('Upload failed (' + x.status + ').'); fill.style.width = '0'; }
+    };
+    x.onerror = () => { go.disabled = false; txt.textContent = 'The upload was interrupted. Check that the app is still running and try again.'; };
+    x.open('POST', '/api/v1/uploads'); x.send(fd);
+  });
+})();
+</script>
+{% endblock %}

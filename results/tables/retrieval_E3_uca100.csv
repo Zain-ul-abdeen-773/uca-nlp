@@ -1,0 +1,31 @@
+queries,index,method,R@1,R@5,R@10,MRR,MedR,n,MRR 95% CI
+val,human,BM25,70.0,90.0,95.0,81.22,1.0,20,
+val,human,TF-IDF cosine,60.0,90.0,90.0,75.73,1.0,20,
+val,human,LSA (300-d),60.0,95.0,95.0,75.04,1.0,20,
+val,human,SIF-GloVe,65.0,95.0,100.0,76.92,1.0,20,
+val,human,SIF-Word2Vec (UCA),60.0,90.0,90.0,72.09,1.0,20,
+val,human,RRF(BM25 + TF-IDF cosine),65.0,90.0,95.0,78.37,1.0,20,
+val,generated,BM25,5.0,10.0,20.0,10.17,28.0,20,
+val,generated,TF-IDF cosine,5.0,5.0,15.0,8.87,28.0,20,
+val,generated,LSA (300-d),5.0,5.0,10.0,9.16,24.0,20,
+val,generated,SIF-GloVe,5.0,20.0,25.0,15.67,24.0,20,
+val,generated,SIF-Word2Vec (UCA),5.0,15.0,25.0,11.63,22.0,20,
+val,generated,Aligned dual encoder (ours),5.0,5.0,40.0,12.32,12.5,20,
+val,generated,RRF(BM25 + TF-IDF cosine),5.0,5.0,15.0,9.22,26.5,20,
+val,generated,RRF(BM25 + Aligned dual encoder),5.0,5.0,30.0,11.4,17.5,20,
+val,generated,"Convex(BM25, Aligned)",5.0,5.0,40.0,12.32,12.5,20,
+test,human,BM25,87.5,100.0,100.0,93.33,1.0,40,"[87.5, 98.75]"
+test,human,TF-IDF cosine,72.5,95.0,97.5,81.84,1.0,40,"[72.34, 90.83]"
+test,human,LSA (300-d),70.0,92.5,97.5,80.42,1.0,40,"[70.5, 90.0]"
+test,human,SIF-GloVe,90.0,95.0,97.5,93.11,1.0,40,"[86.37, 98.75]"
+test,human,SIF-Word2Vec (UCA),62.5,92.5,92.5,76.08,1.0,40,"[66.53, 85.83]"
+test,human,RRF(BM25 + TF-IDF cosine),75.0,95.0,100.0,84.58,1.0,40,"[75.83, 92.51]"
+test,generated,BM25,2.5,17.5,22.5,10.96,38.5,40,"[5.78, 17.98]"
+test,generated,TF-IDF cosine,5.0,20.0,32.5,14.3,47.5,40,"[7.47, 22.54]"
+test,generated,LSA (300-d),5.0,20.0,32.5,14.29,40.0,40,"[7.48, 22.63]"
+test,generated,SIF-GloVe,7.5,17.5,27.5,13.46,25.0,40,"[6.29, 22.7]"
+test,generated,SIF-Word2Vec (UCA),7.5,22.5,35.0,16.85,19.0,40,"[9.58, 25.32]"
+test,generated,Aligned dual encoder (ours),12.5,32.5,40.0,21.96,17.0,40,"[13.02, 32.44]"
+test,generated,RRF(BM25 + TF-IDF cosine),5.0,20.0,27.5,13.61,29.5,40,"[7.23, 21.8]"
+test,generated,RRF(BM25 + Aligned dual encoder),7.5,25.0,37.5,19.09,16.0,40,"[11.35, 28.5]"
+test,generated,"Convex(BM25, Aligned)",12.5,32.5,40.0,21.96,17.0,40,"[13.02, 32.44]"

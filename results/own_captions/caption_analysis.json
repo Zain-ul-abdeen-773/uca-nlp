@@ -1,0 +1,261 @@
+{
+ "diversity": {
+  "ours_greedy": {
+   "unique_captions": 298,
+   "vocab": 124,
+   "mean_words": 15.37,
+   "repeated_trigram_share": 0.419,
+   "most_common": [
+    [
+     "a man in white walked to the left and walked to the right",
+     463
+    ],
+    [
+     "a black car drove past from left to right",
+     322
+    ],
+    [
+     "a man in a white shirt and black pants walked to the left",
+     302
+    ]
+   ]
+  },
+  "ours_g_nr3": {
+   "unique_captions": 322,
+   "vocab": 155,
+   "mean_words": 15.32,
+   "repeated_trigram_share": 0.0,
+   "most_common": [
+    [
+     "a black car drove past from left to right",
+     322
+    ],
+    [
+     "a man in a white shirt and black pants walked to the left",
+     302
+    ],
+    [
+     "the man in the white shirt walked to the counter and looked at the man",
+     279
+    ]
+   ]
+  },
+  "ours_b3_nr3": {
+   "unique_captions": 264,
+   "vocab": 162,
+   "mean_words": 16.62,
+   "repeated_trigram_share": 0.0,
+   "most_common": [
+    [
+     "a man wearing a white shirt and black pants walked from the left to the right",
+     989
+    ],
+    [
+     "a man in a white shirt and black pants walked out of the door and walked to the left",
+     575
+    ],
+    [
+     "a man wearing a white shirt and black pants walked out of the door and walked to the left",
+     358
+    ]
+   ]
+  },
+  "released_mode": {
+   "unique_captions": 1701,
+   "vocab": 248,
+   "mean_words": 12.7,
+   "repeated_trigram_share": 0.26,
+   "most_common": [
+    [
+     "the camera zooms to the left road",
+     155
+    ],
+    [
+     "the video switches to the left side of the video and then left",
+     112
+    ],
+    [
+     "the video zooms to the left road",
+     61
+    ]
+   ]
+  },
+  "human": {
+   "unique_captions": 4206,
+   "vocab": 2394,
+   "mean_words": 18.89,
+   "repeated_trigram_share": 0.247,
+   "most_common": [
+    [
+     "The left turn lane of the vertical road is open, and other road vehicles are waiting.",
+     8
+    ],
+    [
+     "A black car enters the top of the video and leaves from the bottom of the video",
+     7
+    ],
+    [
+     "A car passed by on the road,",
+     5
+    ]
+   ]
+  }
+ },
+ "per_class_CIDEr": {
+  "Abuse": {
+   "n": 103,
+   "ours_greedy": 9.69,
+   "ours_g_nr3": 10.7,
+   "ours_b3_nr3": 11.85,
+   "released_mode": 15.87
+  },
+  "Arrest": {
+   "n": 109,
+   "ours_greedy": 19.3,
+   "ours_g_nr3": 20.97,
+   "ours_b3_nr3": 26.65,
+   "released_mode": 24.74
+  },
+  "Arson": {
+   "n": 91,
+   "ours_greedy": 19.8,
+   "ours_g_nr3": 23.33,
+   "ours_b3_nr3": 19.47,
+   "released_mode": 14.57
+  },
+  "Assault": {
+   "n": 42,
+   "ours_greedy": 13.41,
+   "ours_g_nr3": 15.05,
+   "ours_b3_nr3": 14.18,
+   "released_mode": 13.17
+  },
+  "Burglary": {
+   "n": 198,
+   "ours_greedy": 17.86,
+   "ours_g_nr3": 20.99,
+   "ours_b3_nr3": 14.74,
+   "released_mode": 12.31
+  },
+  "Explosion": {
+   "n": 93,
+   "ours_greedy": 17.06,
+   "ours_g_nr3": 19.79,
+   "ours_b3_nr3": 17.64,
+   "released_mode": 19.18
+  },
+  "Fighting": {
+   "n": 127,
+   "ours_greedy": 10.79,
+   "ours_g_nr3": 12.81,
+   "ours_b3_nr3": 8.77,
+   "released_mode": 11.69
+  },
+  "Normal": {
+   "n": 2665,
+   "ours_greedy": 12.25,
+   "ours_g_nr3": 12.91,
+   "ours_b3_nr3": 15.09,
+   "released_mode": 19.32
+  },
+  "RoadAccidents": {
+   "n": 134,
+   "ours_greedy": 18.35,
+   "ours_g_nr3": 19.86,
+   "ours_b3_nr3": 14.12,
+   "released_mode": 20.52
+  },
+  "Robbery": {
+   "n": 213,
+   "ours_greedy": 15.4,
+   "ours_g_nr3": 17.87,
+   "ours_b3_nr3": 12.63,
+   "released_mode": 22.27
+  },
+  "Shooting": {
+   "n": 64,
+   "ours_greedy": 19.96,
+   "ours_g_nr3": 20.21,
+   "ours_b3_nr3": 21.92,
+   "released_mode": 24.73
+  },
+  "Shoplifting": {
+   "n": 171,
+   "ours_greedy": 12.47,
+   "ours_g_nr3": 13.6,
+   "ours_b3_nr3": 13.84,
+   "released_mode": 17.28
+  },
+  "Stealing": {
+   "n": 218,
+   "ours_greedy": 22.2,
+   "ours_g_nr3": 24.31,
+   "ours_b3_nr3": 21.47,
+   "released_mode": 32.85
+  },
+  "Vandalism": {
+   "n": 103,
+   "ours_greedy": 11.79,
+   "ours_g_nr3": 13.17,
+   "ours_b3_nr3": 14.77,
+   "released_mode": 19.62
+  },
+  "All anomalous": {
+   "n": 1666,
+   "ours_greedy": 15.65,
+   "ours_g_nr3": 17.6,
+   "ours_b3_nr3": 15.44,
+   "released_mode": 20.4
+  }
+ },
+ "examples": [
+  {
+   "event": "Burglary072_x264__02",
+   "class": "Burglary",
+   "human": "Two men in black ran into the room,",
+   "ours_b3_nr3": "a man wearing a white shirt and black pants came out of the house and walked to the right.",
+   "ours_greedy": "the man in black walked to the car and left.",
+   "released": "the man in black walked to the door"
+  },
+  {
+   "event": "Fighting041_x264__51",
+   "class": "Fighting",
+   "human": "People keep running out one after another",
+   "ours_b3_nr3": "a man wearing a white shirt and black pants walked from the left to the right",
+   "ours_greedy": "the man in the white shirt walked to the counter and looked at the things in the drawer.",
+   "released": "the man in black walked to the counter and then left"
+  },
+  {
+   "event": "RoadAccidents116_x264__02",
+   "class": "RoadAccidents",
+   "human": "The black car drove onto the sidewalk, hit a pedestrian and drove away",
+   "ours_b3_nr3": "a man wearing a white shirt and black pants walked out of the left side of the video and walked to the right",
+   "ours_greedy": "a man in black clothes came out of the door and walked to the left",
+   "released": "the black car drove away"
+  },
+  {
+   "event": "Shoplifting040_x264__17",
+   "class": "Shoplifting",
+   "human": "The woman with tied hair walked away",
+   "ours_b3_nr3": "the man in the white shirt took a few steps back and looked at the things.",
+   "ours_greedy": "the man in the white shirt took out the paper and put it back on the table",
+   "released": "the woman in the black and white skirt put the pants on the pants on the shelf and"
+  },
+  {
+   "event": "Normal_Videos633_x264__371",
+   "class": "Normal",
+   "human": "A white hook truck was parked on the left side of the intersection, and a black car passed the intersection.",
+   "ours_b3_nr3": "a man in a white shirt and black pants walked out of the door and walked to the left",
+   "ours_greedy": "a man in white walked to the left and walked to the right",
+   "released": "the video zooms to the left road"
+  },
+  {
+   "event": "Robbery098_x264__09",
+   "class": "Robbery",
+   "human": "The woman in blue threw her satchel behind her and took down the paper she had just placed on the table.",
+   "ours_b3_nr3": "a man wearing a white shirt and black pants walked from the left to the right",
+   "ours_greedy": "the man in the white shirt took out the money and put it back on the table",
+   "released": "the man in blue and the man in blue and blue clothes looked at the counter"
+  }
+ ]
+}

@@ -1,0 +1,646 @@
+{
+ "openapi": "3.1.1",
+ "info": {
+  "title": "RTSAD evidence retrieval (Tier 3 course module)",
+  "version": "1.0.0",
+  "description": "Natural-language retrieval over stored evidence records with structured-filter fallback. Returns stored records only (no narratives)."
+ },
+ "servers": [
+  {
+   "url": "/api/v1"
+  }
+ ],
+ "paths": {
+  "/search": {
+   "post": {
+    "summary": "Description search within filters, or filter-only fallback",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "query": {
+          "type": "string",
+          "maxLength": 500
+         },
+         "method": {
+          "type": "string",
+          "enum": [
+           "hybrid",
+           "semantic",
+           "lexical",
+           "fallback"
+          ],
+          "default": "hybrid"
+         },
+         "index": {
+          "type": "string",
+          "enum": [
+           "generated",
+           "reference",
+           "ours"
+          ],
+          "default": "generated",
+          "description": "\"ours\" searches the captions of the SwinBERT model trained in this project (available when results/own_captions is present)."
+         },
+         "filters": {
+          "type": "object",
+          "properties": {
+           "camera_ids": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            }
+           },
+           "time_from": {
+            "type": "string",
+            "format": "date-time"
+           },
+           "time_to": {
+            "type": "string",
+            "format": "date-time"
+           },
+           "min_score": {
+            "type": "number",
+            "minimum": 0
+           },
+           "terms": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            },
+            "description": "Fixed caption vocabulary terms (fallback)"
+           }
+          }
+         },
+         "page_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+         },
+         "cursor": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Ranked stored records",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "mode": {
+           "type": "string",
+           "enum": [
+            "hybrid",
+            "semantic",
+            "lexical",
+            "fallback"
+           ]
+          },
+          "semantic_text": {
+           "type": "string"
+          },
+          "interpreted": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "ambiguities": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "notice": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "total": {
+           "type": "integer"
+          },
+          "results": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Record"
+           }
+          },
+          "next_cursor": {
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "request_id": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Request could not be processed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/events": {
+   "get": {
+    "summary": "List records by camera, time and score (newest first, cursor paged)",
+    "parameters": [
+     {
+      "name": "camera_id",
+      "in": "query",
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "explode": true
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "format": "date-time"
+      }
+     },
+     {
+      "name": "min_score",
+      "in": "query",
+      "schema": {
+       "type": "number"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "schema": {
+       "type": "integer",
+       "maximum": 100
+      }
+     },
+     {
+      "name": "cursor",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Paged records"
+     },
+     "400": {
+      "description": "Invalid request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/events/{evidence_id}": {
+   "get": {
+    "summary": "One record with stored captions and source timeline",
+    "parameters": [
+     {
+      "name": "evidence_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Record",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Record"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Not found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "summary": "Index status",
+    "responses": {
+     "200": {
+      "description": "ok or degraded"
+     }
+    }
+   }
+  },
+  "/uploads": {
+   "post": {
+    "summary": "Upload a video to be captioned by the trained SwinBERT",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "video"
+        ],
+        "properties": {
+         "video": {
+          "type": "string",
+          "format": "binary"
+         },
+         "title": {
+          "type": "string"
+         },
+         "camera": {
+          "type": "string"
+         },
+         "segment_s": {
+          "type": "number",
+          "minimum": 2,
+          "maximum": 60,
+          "default": 8
+         },
+         "decoding": {
+          "type": "string",
+          "enum": [
+           "beam3",
+           "greedy_nr",
+           "greedy"
+          ],
+          "default": "beam3"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Accepted; captioning runs in the background",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Upload"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid upload",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Larger than 2 GiB",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Trained model not available",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "summary": "List uploads, newest first",
+    "responses": {
+     "200": {
+      "description": "Uploads",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "uploads": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Upload"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/uploads/{upload_id}": {
+   "parameters": [
+    {
+     "name": "upload_id",
+     "in": "path",
+     "required": true,
+     "schema": {
+      "type": "string"
+     }
+    }
+   ],
+   "get": {
+    "summary": "Status and captions of one upload",
+    "responses": {
+     "200": {
+      "description": "The upload",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Upload"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown upload",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Delete an upload",
+    "responses": {
+     "204": {
+      "description": "Deleted"
+     },
+     "404": {
+      "description": "Unknown upload",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Still captioning",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "required": [
+     "code",
+     "message",
+     "request_id",
+     "retryable",
+     "details"
+    ],
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     },
+     "request_id": {
+      "type": "string"
+     },
+     "retryable": {
+      "type": "boolean"
+     },
+     "details": {
+      "type": "object"
+     }
+    }
+   },
+   "Record": {
+    "type": "object",
+    "properties": {
+     "evidence_id": {
+      "type": "string",
+      "example": "EV-1A2B3C4D"
+     },
+     "camera_id": {
+      "type": "string",
+      "example": "CAM-03"
+     },
+     "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "anomaly_score": {
+      "type": "number",
+      "description": "Normalised anomaly score; not a probability"
+     },
+     "metadata_synthetic": {
+      "type": "boolean"
+     },
+     "caption_generated": {
+      "type": "string"
+     },
+     "captions_generated_window": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "caption_reference": {
+      "type": "string",
+      "description": "Human UCA sentence (research only)"
+     },
+     "window_s": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "video_duration_s": {
+      "type": "number"
+     },
+     "localization": {
+      "type": "string"
+     },
+     "match_score": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "component_ranks": {
+      "type": "object"
+     },
+     "matched_terms": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "Upload": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "camera": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "queued",
+       "loading_model",
+       "captioning",
+       "done",
+       "error"
+      ]
+     },
+     "progress": {
+      "type": "integer"
+     },
+     "duration_s": {
+      "type": "number"
+     },
+     "windows": {
+      "type": "integer"
+     },
+     "decoding": {
+      "type": "string",
+      "enum": [
+       "beam3",
+       "greedy_nr",
+       "greedy"
+      ]
+     },
+     "segments": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "k": {
+         "type": "integer"
+        },
+        "start_s": {
+         "type": "number"
+        },
+        "end_s": {
+         "type": "number"
+        },
+        "caption": {
+         "type": "string"
+        },
+        "mean_log_prob": {
+         "type": "number"
+        },
+        "seconds": {
+         "type": "number"
+        }
+       }
+      }
+     },
+     "page_url": {
+      "type": "string"
+     },
+     "video_url": {
+      "type": "string"
+     },
+     "error": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  }
+ }
+}
